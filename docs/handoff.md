@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-15 (after PR #1 merged).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-15 (after the core tools pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -9,7 +9,8 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 1. espn-fantasy-mcp is a public GitHub portfolio project: an MCP server that gives Claude live, read-only access to any ESPN fantasy football league, with better data than the ESPN app. It may be featured on LinkedIn, so code and docs must be clean and hiring-manager ready.
 2. The owner is an AI solutions architect, comfortable in JavaScript and newer to Python. Briefly explain new Python or MCP concepts as you go, comparing to JavaScript where it helps. Learning is part of the goal.
 3. Phase 1, step 2 (uv, README, MIT license, .gitignore, .env.example, pytest, ruff, GitHub Actions CI) is done. Build on it; do not redo it.
-4. PR #1 (merged to main) added synthetic ESPN fixtures, an offline test harness, and this file. Phase 1, step 3 is next.
+4. PR #1 (merged) added synthetic ESPN fixtures, an offline test harness, and this file.
+5. The core tools pull request (branch `feat/core-tools`) built half of Phase 1, step 3: `config.py`, `sources/espn.py`, `tools.py`, `server.py` (stdio only), and three tools: `get_my_roster`, `get_matchup`, `get_free_agents`. 33 tests pass. If that pull request is not merged yet, ask the user to merge it first.
 
 ## Rules
 
@@ -32,32 +33,29 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 1. ESPN projections: store them in the ESPN source layer (so their accuracy can be scored against other sources later), but never return them from any tool. Reason: if a tool returns a projection, Claude will anchor on it when answering lineup questions.
 2. Transport: support both, chosen by a setting (command-line flag or env var): stdio for local Claude Desktop testing, and streamable HTTP with bearer auth and `/health` for the home server.
 
-## The task: Phase 1, step 3
+## Done so far in Phase 1, step 3
 
-Build these read-only MCP tools:
+1. `config.py`: loads `.env` into a frozen `Settings` dataclass; `ConfigError` names every missing key.
+2. `sources/espn.py`: `EspnSource` wraps espn-api and returns plain dicts. Each player dict carries a `projection` sub-dict (kept for future accuracy scoring). Bye weeks come from the NFL schedule on roster players and from `on_bye_week` on box score players.
+3. `tools.py`: tools are plain functions taking the source. `strip_projections()` removes every `projection` key at any depth before anything is returned. A test proves no tool output contains the word "projection".
+4. `server.py`: `create_server(source)` registers the tools with FastMCP and runs over stdio. `main()` in `__init__.py` loads `.env`, validates settings, and starts it; `--version` prints the version.
+5. README: tool table and Claude Desktop setup (stdio, via `uv --directory <repo> run espn-fantasy-mcp`).
 
-1. My roster
-2. League standings
-3. Weekly matchup and scores, including my opponent's roster
-4. Free agents with ownership percentages
-5. Player details and injury status
-6. League settings
+## What's next
 
-Requirements:
+1. Finish Phase 1, step 3 with three more read-only tools, following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests):
+   1. League standings
+   2. Player details and injury status (look up by name)
+   3. League settings
+2. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
+3. The user can test the three finished tools with their real league at their PC: fill in `.env` themselves, run `uv run espn-fantasy-mcp --version`, then add the Claude Desktop config from the README. If `uv` is not on PATH, use `python -m uv` in its place.
+
+Requirements for every step:
 
 1. Show the user a plan and wait for their OK before building.
 2. Test with pytest and the saved fixtures only. Keep lint, format check, and CI passing.
-3. Update the README's tool list and setup steps, including Claude Desktop configuration.
-4. Push to a new branch and open a pull request.
-5. When done, give the user a short numbered list of exactly how to test with their real league: fill in `.env` themselves, run the server, and connect it to Claude Desktop locally.
-
-## Proposed layout
-
-1. `src/espn_fantasy_mcp/config.py`: load and validate `.env` into a frozen dataclass, with clear errors for missing values.
-2. `src/espn_fantasy_mcp/sources/espn.py`: the only module that talks to ESPN. Wraps espn-api and returns plain dicts. Future stats sources sit beside it in `sources/`.
-3. `src/espn_fantasy_mcp/tools.py`: the six tools as plain, testable functions.
-4. `src/espn_fantasy_mcp/server.py`: FastMCP app, tool registration, `/health` (via `FastMCP.custom_route`), and bearer auth middleware.
-5. `main()` in `__init__.py` becomes the real entry point (the `espn-fantasy-mcp` script in `pyproject.toml`). Update `tests/test_smoke.py` to match.
+3. Keep the README's tool list and setup steps current.
+4. Push to a new branch and open a pull request, and update this file in the same pull request.
 
 ## Test harness
 
@@ -70,9 +68,8 @@ Requirements:
 
 ## Your first steps
 
-1. Run `git checkout main && git pull`. PR #1 is already merged.
+1. Run `git checkout main && git pull`. If the core tools pull request is not merged yet, ask the user to merge it first.
 2. Run `uv sync && uv run pytest` and confirm all tests pass.
-3. Read `README.md`, `pyproject.toml`, `src/`, `tests/`, and `.github/workflows/ci.yml`.
-4. Apply the two decisions above; do not ask about them again.
-5. Present a short, numbered plan for step 3 and wait for approval.
-6. After step 3 merges, update this file for the next session, or delete it if the user prefers.
+3. Read `README.md`, `src/`, and `tests/test_tools.py` to see the established pattern.
+4. Present a short, numbered plan for the next item in "What's next" and wait for approval.
+5. Before you finish, update this file for the next session, or delete it if the user prefers.
