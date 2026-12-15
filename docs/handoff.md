@@ -57,6 +57,12 @@ Requirements for every step:
 3. Keep the README's tool list and setup steps current.
 4. Push to a new branch and open a pull request, and update this file in the same pull request.
 
+## Planned tools (added Dec 15, 2026)
+1. get_league_settings: roster slots, IR rules, FAAB rules
+2. get_faab_budget: remaining FAAB budget
+3. get_pending_transactions: unprocessed claims and drops
+4. get_roster_depth: players per position vs starters needed
+
 ## Test harness
 
 1. `tests/fixtures/build_espn.py` generates every fixture in `tests/fixtures/espn/`. Edit the builder, then run `uv run python tests/fixtures/build_espn.py`. Never hand-edit the JSON; a test fails if the two drift.
