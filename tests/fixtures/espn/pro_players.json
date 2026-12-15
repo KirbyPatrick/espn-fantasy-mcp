@@ -1,0 +1,497 @@
+[
+  {
+    "id": 4000000,
+    "fullName": "Avery Quillfeather",
+    "defaultPositionId": 1,
+    "eligibleSlots": [
+      0,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 1,
+    "active": true
+  },
+  {
+    "id": 4000001,
+    "fullName": "Brody Kestrelmore",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 2,
+    "active": true
+  },
+  {
+    "id": 4000002,
+    "fullName": "Cass Wintervale",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 3,
+    "active": true
+  },
+  {
+    "id": 4000003,
+    "fullName": "Dax Hollowmere",
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 4,
+    "active": true
+  },
+  {
+    "id": 4000004,
+    "fullName": "Emery Saltbrook",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 5,
+    "active": true
+  },
+  {
+    "id": -16001,
+    "fullName": "Atlanta D/ST",
+    "defaultPositionId": 16,
+    "eligibleSlots": [
+      16,
+      20,
+      21
+    ],
+    "proTeamId": 1,
+    "active": true
+  },
+  {
+    "id": 4000006,
+    "fullName": "Finn Ashcombe",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 6,
+    "active": true
+  },
+  {
+    "id": 4000007,
+    "fullName": "Gale Thornbury",
+    "defaultPositionId": 1,
+    "eligibleSlots": [
+      0,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 2,
+    "active": true
+  },
+  {
+    "id": 4000008,
+    "fullName": "Hollis Brightwater",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 7,
+    "active": true
+  },
+  {
+    "id": 4000009,
+    "fullName": "Indy Larkspur",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 8,
+    "active": true
+  },
+  {
+    "id": 4000010,
+    "fullName": "Jules Marrowfield",
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 1,
+    "active": true
+  },
+  {
+    "id": 4000011,
+    "fullName": "Kit Oakenshaw",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 3,
+    "active": true
+  },
+  {
+    "id": -16002,
+    "fullName": "Buffalo D/ST",
+    "defaultPositionId": 16,
+    "eligibleSlots": [
+      16,
+      20,
+      21
+    ],
+    "proTeamId": 2,
+    "active": true
+  },
+  {
+    "id": 4000013,
+    "fullName": "Lane Pemberwick",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 4,
+    "active": true
+  },
+  {
+    "id": 4000014,
+    "fullName": "Milo Fernsworth",
+    "defaultPositionId": 1,
+    "eligibleSlots": [
+      0,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 3,
+    "active": true
+  },
+  {
+    "id": 4000015,
+    "fullName": "Nico Galloway",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 4,
+    "active": true
+  },
+  {
+    "id": 4000016,
+    "fullName": "Oren Silverdale",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 6,
+    "active": true
+  },
+  {
+    "id": 4000017,
+    "fullName": "Pax Wrenfield",
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 7,
+    "active": true
+  },
+  {
+    "id": 4000018,
+    "fullName": "Quinn Harrowgate",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 7,
+    "active": true
+  },
+  {
+    "id": -16003,
+    "fullName": "Chicago D/ST",
+    "defaultPositionId": 16,
+    "eligibleSlots": [
+      16,
+      20,
+      21
+    ],
+    "proTeamId": 3,
+    "active": true
+  },
+  {
+    "id": 4000020,
+    "fullName": "Reese Calderwood",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 8,
+    "active": true
+  },
+  {
+    "id": 4000021,
+    "fullName": "Sage Underhill",
+    "defaultPositionId": 1,
+    "eligibleSlots": [
+      0,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 4,
+    "active": true
+  },
+  {
+    "id": 4000022,
+    "fullName": "Tate Brambleton",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 5,
+    "active": true
+  },
+  {
+    "id": 4000023,
+    "fullName": "Uri Westerholt",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 1,
+    "active": true
+  },
+  {
+    "id": 4000024,
+    "fullName": "Vale Copperfield",
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 2,
+    "active": true
+  },
+  {
+    "id": 4000025,
+    "fullName": "Wren Ironside",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 2,
+    "active": true
+  },
+  {
+    "id": -16004,
+    "fullName": "Cincinnati D/ST",
+    "defaultPositionId": 16,
+    "eligibleSlots": [
+      16,
+      20,
+      21
+    ],
+    "proTeamId": 4,
+    "active": true
+  },
+  {
+    "id": 4000027,
+    "fullName": "Xander Pollworth",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 1,
+    "active": true
+  },
+  {
+    "id": 4000028,
+    "fullName": "Yael Stormcrest",
+    "defaultPositionId": 2,
+    "eligibleSlots": [
+      2,
+      3,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 5,
+    "active": true
+  },
+  {
+    "id": 4000029,
+    "fullName": "Zane Mossgrove",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 6,
+    "active": true
+  },
+  {
+    "id": 4000030,
+    "fullName": "Arlo Fenwick",
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 8,
+    "active": true
+  },
+  {
+    "id": 4000031,
+    "fullName": "Bram Holloway",
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 3,
+    "active": true
+  },
+  {
+    "id": 4000032,
+    "fullName": "Corin Ashdown",
+    "defaultPositionId": 1,
+    "eligibleSlots": [
+      0,
+      7,
+      20,
+      21
+    ],
+    "proTeamId": 5,
+    "active": true
+  },
+  {
+    "id": -16006,
+    "fullName": "Dallas D/ST",
+    "defaultPositionId": 16,
+    "eligibleSlots": [
+      16,
+      20,
+      21
+    ],
+    "proTeamId": 6,
+    "active": true
+  }
+]

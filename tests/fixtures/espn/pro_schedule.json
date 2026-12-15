@@ -1,0 +1,339 @@
+{
+  "settings": {
+    "proTeams": [
+      {
+        "id": 0,
+        "abbrev": "FA",
+        "location": "Free",
+        "name": "Agent",
+        "byeWeek": 0
+      },
+      {
+        "id": 1,
+        "location": "Atlanta",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 100,
+              "homeProTeamId": 1,
+              "awayProTeamId": 2,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 203,
+              "homeProTeamId": 8,
+              "awayProTeamId": 1,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 300,
+              "homeProTeamId": 1,
+              "awayProTeamId": 3,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 400,
+              "homeProTeamId": 1,
+              "awayProTeamId": 4,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "location": "Buffalo",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 100,
+              "homeProTeamId": 1,
+              "awayProTeamId": 2,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 200,
+              "homeProTeamId": 2,
+              "awayProTeamId": 3,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 301,
+              "homeProTeamId": 2,
+              "awayProTeamId": 4,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 401,
+              "homeProTeamId": 2,
+              "awayProTeamId": 5,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "location": "Chicago",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 101,
+              "homeProTeamId": 3,
+              "awayProTeamId": 4,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 200,
+              "homeProTeamId": 2,
+              "awayProTeamId": 3,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 300,
+              "homeProTeamId": 1,
+              "awayProTeamId": 3,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 402,
+              "homeProTeamId": 3,
+              "awayProTeamId": 6,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "location": "Cincinnati",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 101,
+              "homeProTeamId": 3,
+              "awayProTeamId": 4,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 201,
+              "homeProTeamId": 4,
+              "awayProTeamId": 5,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 301,
+              "homeProTeamId": 2,
+              "awayProTeamId": 4,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 400,
+              "homeProTeamId": 1,
+              "awayProTeamId": 4,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "location": "Cleveland",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 102,
+              "homeProTeamId": 5,
+              "awayProTeamId": 6,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 201,
+              "homeProTeamId": 4,
+              "awayProTeamId": 5,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 302,
+              "homeProTeamId": 5,
+              "awayProTeamId": 6,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 401,
+              "homeProTeamId": 2,
+              "awayProTeamId": 5,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "location": "Dallas",
+        "byeWeek": 0,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 102,
+              "homeProTeamId": 5,
+              "awayProTeamId": 6,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 202,
+              "homeProTeamId": 6,
+              "awayProTeamId": 7,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "3": [
+            {
+              "id": 302,
+              "homeProTeamId": 5,
+              "awayProTeamId": 6,
+              "date": 1790528400000,
+              "scoringPeriodId": 3
+            }
+          ],
+          "4": [
+            {
+              "id": 402,
+              "homeProTeamId": 3,
+              "awayProTeamId": 6,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "location": "Denver",
+        "byeWeek": 3,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 103,
+              "homeProTeamId": 7,
+              "awayProTeamId": 8,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 202,
+              "homeProTeamId": 6,
+              "awayProTeamId": 7,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "4": [
+            {
+              "id": 403,
+              "homeProTeamId": 7,
+              "awayProTeamId": 8,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": 8,
+        "location": "Detroit",
+        "byeWeek": 3,
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "id": 103,
+              "homeProTeamId": 7,
+              "awayProTeamId": 8,
+              "date": 1789318800000,
+              "scoringPeriodId": 1
+            }
+          ],
+          "2": [
+            {
+              "id": 203,
+              "homeProTeamId": 8,
+              "awayProTeamId": 1,
+              "date": 1789923600000,
+              "scoringPeriodId": 2
+            }
+          ],
+          "4": [
+            {
+              "id": 403,
+              "homeProTeamId": 7,
+              "awayProTeamId": 8,
+              "date": 1791133200000,
+              "scoringPeriodId": 4
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
