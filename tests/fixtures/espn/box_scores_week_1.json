@@ -1,0 +1,4313 @@
+{
+  "id": 123456,
+  "seasonId": 2026,
+  "scoringPeriodId": 1,
+  "schedule": [
+    {
+      "id": 1,
+      "matchupPeriodId": 1,
+      "playoffTierType": "NONE",
+      "winner": "HOME",
+      "home": {
+        "teamId": 1,
+        "totalPoints": 81.0,
+        "rosterForCurrentScoringPeriod": {
+          "entries": [
+            {
+              "playerId": 4000000,
+              "lineupSlotId": 0,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000000,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000000,
+                  "fullName": "Avery Quillfeather",
+                  "firstName": "Avery",
+                  "lastName": "Quillfeather",
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 1,
+                  "jersey": "10",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 99.1,
+                    "percentStarted": 79.28
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 52.1,
+                      "appliedAverage": 52.1,
+                      "stats": {
+                        "3": 468.9
+                      },
+                      "appliedStats": {
+                        "3": 52.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 246.5,
+                      "appliedAverage": 246.5,
+                      "stats": {
+                        "3": 2218.5
+                      },
+                      "appliedStats": {
+                        "3": 246.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 17.5,
+                      "appliedAverage": 17.5,
+                      "stats": {
+                        "3": 157.5
+                      },
+                      "appliedStats": {
+                        "3": 17.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "3": 171.0
+                      },
+                      "appliedStats": {
+                        "3": 19.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 20.5,
+                      "appliedAverage": 20.5,
+                      "stats": {
+                        "3": 184.5
+                      },
+                      "appliedStats": {
+                        "3": 20.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 22.0,
+                      "appliedAverage": 22.0,
+                      "stats": {
+                        "3": 198.0
+                      },
+                      "appliedStats": {
+                        "3": 22.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 14.1,
+                      "appliedAverage": 14.1,
+                      "stats": {
+                        "3": 126.9
+                      },
+                      "appliedStats": {
+                        "3": 14.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 25.0,
+                      "appliedAverage": 25.0,
+                      "stats": {
+                        "3": 225.0
+                      },
+                      "appliedStats": {
+                        "3": 25.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000001,
+              "lineupSlotId": 2,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "QUESTIONABLE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000001,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000001,
+                  "fullName": "Brody Kestrelmore",
+                  "firstName": "Brody",
+                  "lastName": "Kestrelmore",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 2,
+                  "jersey": "11",
+                  "injuryStatus": "QUESTIONABLE",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 97.4,
+                    "percentStarted": 77.92
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 37.1,
+                      "appliedAverage": 37.1,
+                      "stats": {
+                        "24": 333.9
+                      },
+                      "appliedStats": {
+                        "24": 37.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 263.5,
+                      "appliedAverage": 263.5,
+                      "stats": {
+                        "24": 2371.5
+                      },
+                      "appliedStats": {
+                        "24": 263.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 18.5,
+                      "appliedAverage": 18.5,
+                      "stats": {
+                        "24": 166.5
+                      },
+                      "appliedStats": {
+                        "24": 18.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 20.0,
+                      "appliedAverage": 20.0,
+                      "stats": {
+                        "24": 180.0
+                      },
+                      "appliedStats": {
+                        "24": 20.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "24": 94.5
+                      },
+                      "appliedStats": {
+                        "24": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 12.0,
+                      "appliedAverage": 12.0,
+                      "stats": {
+                        "24": 108.0
+                      },
+                      "appliedStats": {
+                        "24": 12.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 8.1,
+                      "appliedAverage": 8.1,
+                      "stats": {
+                        "24": 72.9
+                      },
+                      "appliedStats": {
+                        "24": 8.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "24": 135.0
+                      },
+                      "appliedStats": {
+                        "24": 15.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000002,
+              "lineupSlotId": 4,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000002,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000002,
+                  "fullName": "Cass Wintervale",
+                  "firstName": "Cass",
+                  "lastName": "Wintervale",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 3,
+                  "jersey": "12",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 95.0,
+                    "percentStarted": 76.0
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 35.1,
+                      "appliedAverage": 35.1,
+                      "stats": {
+                        "42": 315.9
+                      },
+                      "appliedStats": {
+                        "42": 35.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 178.5,
+                      "appliedAverage": 178.5,
+                      "stats": {
+                        "42": 1606.5
+                      },
+                      "appliedStats": {
+                        "42": 178.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "42": 121.5
+                      },
+                      "appliedStats": {
+                        "42": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "42": 135.0
+                      },
+                      "appliedStats": {
+                        "42": 15.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 16.5,
+                      "appliedAverage": 16.5,
+                      "stats": {
+                        "42": 148.5
+                      },
+                      "appliedStats": {
+                        "42": 16.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "42": 162.0
+                      },
+                      "appliedStats": {
+                        "42": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 5.1,
+                      "appliedAverage": 5.1,
+                      "stats": {
+                        "42": 45.9
+                      },
+                      "appliedStats": {
+                        "42": 5.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "42": 90.0
+                      },
+                      "appliedStats": {
+                        "42": 10.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000003,
+              "lineupSlotId": 6,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000003,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000003,
+                  "fullName": "Dax Hollowmere",
+                  "firstName": "Dax",
+                  "lastName": "Hollowmere",
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 4,
+                  "jersey": "13",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 88.2,
+                    "percentStarted": 70.56
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 23.5,
+                      "appliedAverage": 23.5,
+                      "stats": {
+                        "42": 211.5
+                      },
+                      "appliedStats": {
+                        "42": 23.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 246.5,
+                      "appliedAverage": 246.5,
+                      "stats": {
+                        "42": 2218.5
+                      },
+                      "appliedStats": {
+                        "42": 246.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 6.5,
+                      "appliedAverage": 6.5,
+                      "stats": {
+                        "42": 58.5
+                      },
+                      "appliedStats": {
+                        "42": 6.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 8.0,
+                      "appliedAverage": 8.0,
+                      "stats": {
+                        "42": 72.0
+                      },
+                      "appliedStats": {
+                        "42": 8.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 9.5,
+                      "appliedAverage": 9.5,
+                      "stats": {
+                        "42": 85.5
+                      },
+                      "appliedStats": {
+                        "42": 9.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 11.0,
+                      "appliedAverage": 11.0,
+                      "stats": {
+                        "42": 99.0
+                      },
+                      "appliedStats": {
+                        "42": 11.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "42": 67.5
+                      },
+                      "appliedStats": {
+                        "42": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "42": 126.0
+                      },
+                      "appliedStats": {
+                        "42": 14.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000004,
+              "lineupSlotId": 23,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000004,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000004,
+                  "fullName": "Emery Saltbrook",
+                  "firstName": "Emery",
+                  "lastName": "Saltbrook",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 5,
+                  "jersey": "14",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 76.5,
+                    "percentStarted": 61.2
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 5,
+                      "appliedTotal": 31.9,
+                      "appliedAverage": 31.9,
+                      "stats": {
+                        "42": 287.1
+                      },
+                      "appliedStats": {
+                        "42": 31.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 5,
+                      "appliedTotal": 229.5,
+                      "appliedAverage": 229.5,
+                      "stats": {
+                        "42": 2065.5
+                      },
+                      "appliedStats": {
+                        "42": 229.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 16.5,
+                      "appliedAverage": 16.5,
+                      "stats": {
+                        "42": 148.5
+                      },
+                      "appliedStats": {
+                        "42": 16.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "42": 162.0
+                      },
+                      "appliedStats": {
+                        "42": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 8.5,
+                      "appliedAverage": 8.5,
+                      "stats": {
+                        "42": 76.5
+                      },
+                      "appliedStats": {
+                        "42": 8.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "42": 90.0
+                      },
+                      "appliedStats": {
+                        "42": 10.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 6.9,
+                      "appliedAverage": 6.9,
+                      "stats": {
+                        "42": 62.1
+                      },
+                      "appliedStats": {
+                        "42": 6.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "42": 117.0
+                      },
+                      "appliedStats": {
+                        "42": 13.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": -16001,
+              "lineupSlotId": 16,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": -16001,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": -16001,
+                  "fullName": "Atlanta D/ST",
+                  "firstName": "Atlanta",
+                  "lastName": "D/ST",
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 1,
+                  "jersey": "",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 64.3,
+                    "percentStarted": 51.44
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 22.1,
+                      "appliedAverage": 22.1,
+                      "stats": {
+                        "99": 198.9
+                      },
+                      "appliedStats": {
+                        "99": 22.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 93.5,
+                      "appliedAverage": 93.5,
+                      "stats": {
+                        "99": 841.5
+                      },
+                      "appliedStats": {
+                        "99": 93.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 8.5,
+                      "appliedAverage": 8.5,
+                      "stats": {
+                        "99": 76.5
+                      },
+                      "appliedStats": {
+                        "99": 8.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "99": 90.0
+                      },
+                      "appliedStats": {
+                        "99": 10.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 11.5,
+                      "appliedAverage": 11.5,
+                      "stats": {
+                        "99": 103.5
+                      },
+                      "appliedStats": {
+                        "99": 11.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "99": 117.0
+                      },
+                      "appliedStats": {
+                        "99": 13.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 2.1,
+                      "appliedAverage": 2.1,
+                      "stats": {
+                        "99": 18.9
+                      },
+                      "appliedStats": {
+                        "99": 2.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 5.0,
+                      "appliedAverage": 5.0,
+                      "stats": {
+                        "99": 45.0
+                      },
+                      "appliedStats": {
+                        "99": 5.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000006,
+              "lineupSlotId": 20,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "OUT",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000006,
+                "onTeamId": 1,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000006,
+                  "fullName": "Finn Ashcombe",
+                  "firstName": "Finn",
+                  "lastName": "Ashcombe",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 6,
+                  "jersey": "16",
+                  "injuryStatus": "OUT",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 58.9,
+                    "percentStarted": 47.12
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 6,
+                      "appliedTotal": 31.3,
+                      "appliedAverage": 31.3,
+                      "stats": {
+                        "24": 281.7
+                      },
+                      "appliedStats": {
+                        "24": 31.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 6,
+                      "appliedTotal": 297.5,
+                      "appliedAverage": 297.5,
+                      "stats": {
+                        "24": 2677.5
+                      },
+                      "appliedStats": {
+                        "24": 297.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 9.5,
+                      "appliedAverage": 9.5,
+                      "stats": {
+                        "24": 85.5
+                      },
+                      "appliedStats": {
+                        "24": 9.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 11.0,
+                      "appliedAverage": 11.0,
+                      "stats": {
+                        "24": 99.0
+                      },
+                      "appliedStats": {
+                        "24": 11.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 12.5,
+                      "appliedAverage": 12.5,
+                      "stats": {
+                        "24": 112.5
+                      },
+                      "appliedStats": {
+                        "24": 12.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "24": 126.0
+                      },
+                      "appliedStats": {
+                        "24": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 9.3,
+                      "appliedAverage": 9.3,
+                      "stats": {
+                        "24": 83.7
+                      },
+                      "appliedStats": {
+                        "24": 9.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 17.0,
+                      "appliedAverage": 17.0,
+                      "stats": {
+                        "24": 153.0
+                      },
+                      "appliedStats": {
+                        "24": 17.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "away": {
+        "teamId": 2,
+        "totalPoints": 79.0,
+        "rosterForCurrentScoringPeriod": {
+          "entries": [
+            {
+              "playerId": 4000007,
+              "lineupSlotId": 0,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000007,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000007,
+                  "fullName": "Gale Thornbury",
+                  "firstName": "Gale",
+                  "lastName": "Thornbury",
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 2,
+                  "jersey": "17",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 98.7,
+                    "percentStarted": 78.96
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 47.5,
+                      "appliedAverage": 47.5,
+                      "stats": {
+                        "3": 427.5
+                      },
+                      "appliedStats": {
+                        "3": 47.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 331.5,
+                      "appliedAverage": 331.5,
+                      "stats": {
+                        "3": 2983.5
+                      },
+                      "appliedStats": {
+                        "3": 331.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 22.5,
+                      "appliedAverage": 22.5,
+                      "stats": {
+                        "3": 202.5
+                      },
+                      "appliedStats": {
+                        "3": 22.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 24.0,
+                      "appliedAverage": 24.0,
+                      "stats": {
+                        "3": 216.0
+                      },
+                      "appliedStats": {
+                        "3": 24.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 14.5,
+                      "appliedAverage": 14.5,
+                      "stats": {
+                        "3": 130.5
+                      },
+                      "appliedStats": {
+                        "3": 14.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 16.0,
+                      "appliedAverage": 16.0,
+                      "stats": {
+                        "3": 144.0
+                      },
+                      "appliedStats": {
+                        "3": 16.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "3": 94.5
+                      },
+                      "appliedStats": {
+                        "3": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "3": 171.0
+                      },
+                      "appliedStats": {
+                        "3": 19.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000008,
+              "lineupSlotId": 2,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000008,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000008,
+                  "fullName": "Hollis Brightwater",
+                  "firstName": "Hollis",
+                  "lastName": "Brightwater",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 7,
+                  "jersey": "18",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 96.3,
+                    "percentStarted": 77.04
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 28.0,
+                      "appliedAverage": 28.0,
+                      "stats": {
+                        "24": 252.0
+                      },
+                      "appliedStats": {
+                        "24": 28.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 161.5,
+                      "appliedAverage": 161.5,
+                      "stats": {
+                        "24": 1453.5
+                      },
+                      "appliedStats": {
+                        "24": 161.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 12.5,
+                      "appliedAverage": 12.5,
+                      "stats": {
+                        "24": 112.5
+                      },
+                      "appliedStats": {
+                        "24": 12.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "24": 126.0
+                      },
+                      "appliedStats": {
+                        "24": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 15.5,
+                      "appliedAverage": 15.5,
+                      "stats": {
+                        "24": 139.5
+                      },
+                      "appliedStats": {
+                        "24": 15.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 17.0,
+                      "appliedAverage": 17.0,
+                      "stats": {
+                        "24": 153.0
+                      },
+                      "appliedStats": {
+                        "24": 17.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000009,
+              "lineupSlotId": 4,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000009,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000009,
+                  "fullName": "Indy Larkspur",
+                  "firstName": "Indy",
+                  "lastName": "Larkspur",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 8,
+                  "jersey": "19",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 93.8,
+                    "percentStarted": 75.04
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 8,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "42": 162.0
+                      },
+                      "appliedStats": {
+                        "42": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 8,
+                      "appliedTotal": 263.5,
+                      "appliedAverage": 263.5,
+                      "stats": {
+                        "42": 2371.5
+                      },
+                      "appliedStats": {
+                        "42": 263.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "42": 67.5
+                      },
+                      "appliedStats": {
+                        "42": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 9.0,
+                      "appliedAverage": 9.0,
+                      "stats": {
+                        "42": 81.0
+                      },
+                      "appliedStats": {
+                        "42": 9.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "42": 94.5
+                      },
+                      "appliedStats": {
+                        "42": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 12.0,
+                      "appliedAverage": 12.0,
+                      "stats": {
+                        "42": 108.0
+                      },
+                      "appliedStats": {
+                        "42": 12.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000010,
+              "lineupSlotId": 6,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "DOUBTFUL",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000010,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000010,
+                  "fullName": "Jules Marrowfield",
+                  "firstName": "Jules",
+                  "lastName": "Marrowfield",
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 1,
+                  "jersey": "20",
+                  "injuryStatus": "DOUBTFUL",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 70.4,
+                    "percentStarted": 56.32
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 29.9,
+                      "appliedAverage": 29.9,
+                      "stats": {
+                        "42": 269.1
+                      },
+                      "appliedStats": {
+                        "42": 29.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 144.5,
+                      "appliedAverage": 144.5,
+                      "stats": {
+                        "42": 1300.5
+                      },
+                      "appliedStats": {
+                        "42": 144.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 11.5,
+                      "appliedAverage": 11.5,
+                      "stats": {
+                        "42": 103.5
+                      },
+                      "appliedStats": {
+                        "42": 11.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "42": 117.0
+                      },
+                      "appliedStats": {
+                        "42": 13.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 14.5,
+                      "appliedAverage": 14.5,
+                      "stats": {
+                        "42": 130.5
+                      },
+                      "appliedStats": {
+                        "42": 14.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 16.0,
+                      "appliedAverage": 16.0,
+                      "stats": {
+                        "42": 144.0
+                      },
+                      "appliedStats": {
+                        "42": 16.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 3.9,
+                      "appliedAverage": 3.9,
+                      "stats": {
+                        "42": 35.1
+                      },
+                      "appliedStats": {
+                        "42": 3.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 8.0,
+                      "appliedAverage": 8.0,
+                      "stats": {
+                        "42": 72.0
+                      },
+                      "appliedStats": {
+                        "42": 8.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000011,
+              "lineupSlotId": 23,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000011,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000011,
+                  "fullName": "Kit Oakenshaw",
+                  "firstName": "Kit",
+                  "lastName": "Oakenshaw",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 3,
+                  "jersey": "21",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 81.0,
+                    "percentStarted": 64.8
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 36.5,
+                      "appliedAverage": 36.5,
+                      "stats": {
+                        "24": 328.5
+                      },
+                      "appliedStats": {
+                        "24": 36.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 144.5,
+                      "appliedAverage": 144.5,
+                      "stats": {
+                        "24": 1300.5
+                      },
+                      "appliedStats": {
+                        "24": 144.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 11.5,
+                      "appliedAverage": 11.5,
+                      "stats": {
+                        "24": 103.5
+                      },
+                      "appliedStats": {
+                        "24": 11.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "24": 117.0
+                      },
+                      "appliedStats": {
+                        "24": 13.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 14.5,
+                      "appliedAverage": 14.5,
+                      "stats": {
+                        "24": 130.5
+                      },
+                      "appliedStats": {
+                        "24": 14.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 16.0,
+                      "appliedAverage": 16.0,
+                      "stats": {
+                        "24": 144.0
+                      },
+                      "appliedStats": {
+                        "24": 16.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "24": 94.5
+                      },
+                      "appliedStats": {
+                        "24": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "24": 171.0
+                      },
+                      "appliedStats": {
+                        "24": 19.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": -16002,
+              "lineupSlotId": 16,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": -16002,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": -16002,
+                  "fullName": "Buffalo D/ST",
+                  "firstName": "Buffalo",
+                  "lastName": "D/ST",
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 2,
+                  "jersey": "",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 59.6,
+                    "percentStarted": 47.68
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 24.1,
+                      "appliedAverage": 24.1,
+                      "stats": {
+                        "99": 216.9
+                      },
+                      "appliedStats": {
+                        "99": 24.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 178.5,
+                      "appliedAverage": 178.5,
+                      "stats": {
+                        "99": 1606.5
+                      },
+                      "appliedStats": {
+                        "99": 178.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "99": 121.5
+                      },
+                      "appliedStats": {
+                        "99": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "99": 135.0
+                      },
+                      "appliedStats": {
+                        "99": 15.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 5.5,
+                      "appliedAverage": 5.5,
+                      "stats": {
+                        "99": 49.5
+                      },
+                      "appliedStats": {
+                        "99": 5.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 7.0,
+                      "appliedAverage": 7.0,
+                      "stats": {
+                        "99": 63.0
+                      },
+                      "appliedStats": {
+                        "99": 7.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 5.1,
+                      "appliedAverage": 5.1,
+                      "stats": {
+                        "99": 45.9
+                      },
+                      "appliedStats": {
+                        "99": 5.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "99": 90.0
+                      },
+                      "appliedStats": {
+                        "99": 10.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000013,
+              "lineupSlotId": 21,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "INJURY_RESERVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000013,
+                "onTeamId": 2,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000013,
+                  "fullName": "Lane Pemberwick",
+                  "firstName": "Lane",
+                  "lastName": "Pemberwick",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 4,
+                  "jersey": "23",
+                  "injuryStatus": "INJURY_RESERVE",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 40.2,
+                    "percentStarted": 32.16
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 35.1,
+                      "appliedAverage": 35.1,
+                      "stats": {
+                        "42": 315.9
+                      },
+                      "appliedStats": {
+                        "42": 35.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 178.5,
+                      "appliedAverage": 178.5,
+                      "stats": {
+                        "42": 1606.5
+                      },
+                      "appliedStats": {
+                        "42": 178.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "42": 121.5
+                      },
+                      "appliedStats": {
+                        "42": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "42": 135.0
+                      },
+                      "appliedStats": {
+                        "42": 15.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 16.5,
+                      "appliedAverage": 16.5,
+                      "stats": {
+                        "42": 148.5
+                      },
+                      "appliedStats": {
+                        "42": 16.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "42": 162.0
+                      },
+                      "appliedStats": {
+                        "42": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 5.1,
+                      "appliedAverage": 5.1,
+                      "stats": {
+                        "42": 45.9
+                      },
+                      "appliedStats": {
+                        "42": 5.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "42": 90.0
+                      },
+                      "appliedStats": {
+                        "42": 10.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "matchupPeriodId": 1,
+      "playoffTierType": "NONE",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 3,
+        "totalPoints": 75.0,
+        "rosterForCurrentScoringPeriod": {
+          "entries": [
+            {
+              "playerId": 4000014,
+              "lineupSlotId": 0,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000014,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000014,
+                  "fullName": "Milo Fernsworth",
+                  "firstName": "Milo",
+                  "lastName": "Fernsworth",
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 3,
+                  "jersey": "24",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 97.9,
+                    "percentStarted": 78.32
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 49.5,
+                      "appliedAverage": 49.5,
+                      "stats": {
+                        "3": 445.5
+                      },
+                      "appliedStats": {
+                        "3": 49.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 416.5,
+                      "appliedAverage": 416.5,
+                      "stats": {
+                        "3": 3748.5
+                      },
+                      "appliedStats": {
+                        "3": 416.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 16.5,
+                      "appliedAverage": 16.5,
+                      "stats": {
+                        "3": 148.5
+                      },
+                      "appliedStats": {
+                        "3": 16.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "3": 162.0
+                      },
+                      "appliedStats": {
+                        "3": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 19.5,
+                      "appliedAverage": 19.5,
+                      "stats": {
+                        "3": 175.5
+                      },
+                      "appliedStats": {
+                        "3": 19.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 21.0,
+                      "appliedAverage": 21.0,
+                      "stats": {
+                        "3": 189.0
+                      },
+                      "appliedStats": {
+                        "3": 21.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "3": 121.5
+                      },
+                      "appliedStats": {
+                        "3": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 24.0,
+                      "appliedAverage": 24.0,
+                      "stats": {
+                        "3": 216.0
+                      },
+                      "appliedStats": {
+                        "3": 24.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000015,
+              "lineupSlotId": 2,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000015,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000015,
+                  "fullName": "Nico Galloway",
+                  "firstName": "Nico",
+                  "lastName": "Galloway",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 4,
+                  "jersey": "25",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 95.5,
+                    "percentStarted": 76.4
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 34.5,
+                      "appliedAverage": 34.5,
+                      "stats": {
+                        "24": 310.5
+                      },
+                      "appliedStats": {
+                        "24": 34.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 246.5,
+                      "appliedAverage": 246.5,
+                      "stats": {
+                        "24": 2218.5
+                      },
+                      "appliedStats": {
+                        "24": 246.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 17.5,
+                      "appliedAverage": 17.5,
+                      "stats": {
+                        "24": 157.5
+                      },
+                      "appliedStats": {
+                        "24": 17.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "24": 171.0
+                      },
+                      "appliedStats": {
+                        "24": 19.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 9.5,
+                      "appliedAverage": 9.5,
+                      "stats": {
+                        "24": 85.5
+                      },
+                      "appliedStats": {
+                        "24": 9.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 11.0,
+                      "appliedAverage": 11.0,
+                      "stats": {
+                        "24": 99.0
+                      },
+                      "appliedStats": {
+                        "24": 11.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "24": 67.5
+                      },
+                      "appliedStats": {
+                        "24": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "24": 126.0
+                      },
+                      "appliedStats": {
+                        "24": 14.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000016,
+              "lineupSlotId": 4,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "QUESTIONABLE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000016,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000016,
+                  "fullName": "Oren Silverdale",
+                  "firstName": "Oren",
+                  "lastName": "Silverdale",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 6,
+                  "jersey": "26",
+                  "injuryStatus": "QUESTIONABLE",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 92.1,
+                    "percentStarted": 73.68
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 6,
+                      "appliedTotal": 32.5,
+                      "appliedAverage": 32.5,
+                      "stats": {
+                        "42": 292.5
+                      },
+                      "appliedStats": {
+                        "42": 32.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 6,
+                      "appliedTotal": 161.5,
+                      "appliedAverage": 161.5,
+                      "stats": {
+                        "42": 1453.5
+                      },
+                      "appliedStats": {
+                        "42": 161.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 12.5,
+                      "appliedAverage": 12.5,
+                      "stats": {
+                        "42": 112.5
+                      },
+                      "appliedStats": {
+                        "42": 12.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "42": 126.0
+                      },
+                      "appliedStats": {
+                        "42": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 15.5,
+                      "appliedAverage": 15.5,
+                      "stats": {
+                        "42": 139.5
+                      },
+                      "appliedStats": {
+                        "42": 15.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 17.0,
+                      "appliedAverage": 17.0,
+                      "stats": {
+                        "42": 153.0
+                      },
+                      "appliedStats": {
+                        "42": 17.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 4.5,
+                      "appliedAverage": 4.5,
+                      "stats": {
+                        "42": 40.5
+                      },
+                      "appliedStats": {
+                        "42": 4.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 6,
+                      "appliedTotal": 9.0,
+                      "appliedAverage": 9.0,
+                      "stats": {
+                        "42": 81.0
+                      },
+                      "appliedStats": {
+                        "42": 9.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000017,
+              "lineupSlotId": 6,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000017,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000017,
+                  "fullName": "Pax Wrenfield",
+                  "firstName": "Pax",
+                  "lastName": "Wrenfield",
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 7,
+                  "jersey": "27",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 79.9,
+                    "percentStarted": 63.92
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "42": 126.0
+                      },
+                      "appliedStats": {
+                        "42": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 229.5,
+                      "appliedAverage": 229.5,
+                      "stats": {
+                        "42": 2065.5
+                      },
+                      "appliedStats": {
+                        "42": 229.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 5.5,
+                      "appliedAverage": 5.5,
+                      "stats": {
+                        "42": 49.5
+                      },
+                      "appliedStats": {
+                        "42": 5.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 7.0,
+                      "appliedAverage": 7.0,
+                      "stats": {
+                        "42": 63.0
+                      },
+                      "appliedStats": {
+                        "42": 7.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 8.5,
+                      "appliedAverage": 8.5,
+                      "stats": {
+                        "42": 76.5
+                      },
+                      "appliedStats": {
+                        "42": 8.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "42": 90.0
+                      },
+                      "appliedStats": {
+                        "42": 10.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000018,
+              "lineupSlotId": 23,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000018,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000018,
+                  "fullName": "Quinn Harrowgate",
+                  "firstName": "Quinn",
+                  "lastName": "Harrowgate",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 7,
+                  "jersey": "28",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 74.6,
+                    "percentStarted": 59.68
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 23.0,
+                      "appliedAverage": 23.0,
+                      "stats": {
+                        "42": 207.0
+                      },
+                      "appliedStats": {
+                        "42": 23.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 7,
+                      "appliedTotal": 212.5,
+                      "appliedAverage": 212.5,
+                      "stats": {
+                        "42": 1912.5
+                      },
+                      "appliedStats": {
+                        "42": 212.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 15.5,
+                      "appliedAverage": 15.5,
+                      "stats": {
+                        "42": 139.5
+                      },
+                      "appliedStats": {
+                        "42": 15.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 17.0,
+                      "appliedAverage": 17.0,
+                      "stats": {
+                        "42": 153.0
+                      },
+                      "appliedStats": {
+                        "42": 17.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "42": 67.5
+                      },
+                      "appliedStats": {
+                        "42": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 7,
+                      "appliedTotal": 9.0,
+                      "appliedAverage": 9.0,
+                      "stats": {
+                        "42": 81.0
+                      },
+                      "appliedStats": {
+                        "42": 9.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": -16003,
+              "lineupSlotId": 16,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": -16003,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": -16003,
+                  "fullName": "Chicago D/ST",
+                  "firstName": "Chicago",
+                  "lastName": "D/ST",
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 3,
+                  "jersey": "",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 61.8,
+                    "percentStarted": 49.44
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 26.1,
+                      "appliedAverage": 26.1,
+                      "stats": {
+                        "99": 234.9
+                      },
+                      "appliedStats": {
+                        "99": 26.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 3,
+                      "appliedTotal": 76.5,
+                      "appliedAverage": 76.5,
+                      "stats": {
+                        "99": 688.5
+                      },
+                      "appliedStats": {
+                        "99": 76.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "99": 67.5
+                      },
+                      "appliedStats": {
+                        "99": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 9.0,
+                      "appliedAverage": 9.0,
+                      "stats": {
+                        "99": 81.0
+                      },
+                      "appliedStats": {
+                        "99": 9.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "99": 94.5
+                      },
+                      "appliedStats": {
+                        "99": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 12.0,
+                      "appliedAverage": 12.0,
+                      "stats": {
+                        "99": 108.0
+                      },
+                      "appliedStats": {
+                        "99": 12.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 8.1,
+                      "appliedAverage": 8.1,
+                      "stats": {
+                        "99": 72.9
+                      },
+                      "appliedStats": {
+                        "99": 8.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 3,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "99": 135.0
+                      },
+                      "appliedStats": {
+                        "99": 15.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000020,
+              "lineupSlotId": 20,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000020,
+                "onTeamId": 3,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000020,
+                  "fullName": "Reese Calderwood",
+                  "firstName": "Reese",
+                  "lastName": "Calderwood",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 8,
+                  "jersey": "30",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 55.0,
+                    "percentStarted": 44.0
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 8,
+                      "appliedTotal": 20.0,
+                      "appliedAverage": 20.0,
+                      "stats": {
+                        "24": 180.0
+                      },
+                      "appliedStats": {
+                        "24": 20.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 8,
+                      "appliedTotal": 280.5,
+                      "appliedAverage": 280.5,
+                      "stats": {
+                        "24": 2524.5
+                      },
+                      "appliedStats": {
+                        "24": 280.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 8.5,
+                      "appliedAverage": 8.5,
+                      "stats": {
+                        "24": 76.5
+                      },
+                      "appliedStats": {
+                        "24": 8.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "24": 90.0
+                      },
+                      "appliedStats": {
+                        "24": 10.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 11.5,
+                      "appliedAverage": 11.5,
+                      "stats": {
+                        "24": 103.5
+                      },
+                      "appliedStats": {
+                        "24": 11.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 8,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "24": 117.0
+                      },
+                      "appliedStats": {
+                        "24": 13.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "away": {
+        "teamId": 4,
+        "totalPoints": 83.0,
+        "rosterForCurrentScoringPeriod": {
+          "entries": [
+            {
+              "playerId": 4000021,
+              "lineupSlotId": 0,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000021,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000021,
+                  "fullName": "Sage Underhill",
+                  "firstName": "Sage",
+                  "lastName": "Underhill",
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 4,
+                  "jersey": "31",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 96.4,
+                    "percentStarted": 77.12
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 55.9,
+                      "appliedAverage": 55.9,
+                      "stats": {
+                        "3": 503.1
+                      },
+                      "appliedStats": {
+                        "3": 55.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 314.5,
+                      "appliedAverage": 314.5,
+                      "stats": {
+                        "3": 2830.5
+                      },
+                      "appliedStats": {
+                        "3": 314.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 21.5,
+                      "appliedAverage": 21.5,
+                      "stats": {
+                        "3": 193.5
+                      },
+                      "appliedStats": {
+                        "3": 21.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 23.0,
+                      "appliedAverage": 23.0,
+                      "stats": {
+                        "3": 207.0
+                      },
+                      "appliedStats": {
+                        "3": 23.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 24.5,
+                      "appliedAverage": 24.5,
+                      "stats": {
+                        "3": 220.5
+                      },
+                      "appliedStats": {
+                        "3": 24.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 26.0,
+                      "appliedAverage": 26.0,
+                      "stats": {
+                        "3": 234.0
+                      },
+                      "appliedStats": {
+                        "3": 26.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 9.9,
+                      "appliedAverage": 9.9,
+                      "stats": {
+                        "3": 89.1
+                      },
+                      "appliedStats": {
+                        "3": 9.9
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "3": 162.0
+                      },
+                      "appliedStats": {
+                        "3": 18.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000022,
+              "lineupSlotId": 2,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000022,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000022,
+                  "fullName": "Tate Brambleton",
+                  "firstName": "Tate",
+                  "lastName": "Brambleton",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 5,
+                  "jersey": "32",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 94.7,
+                    "percentStarted": 75.76
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 5,
+                      "appliedTotal": 36.5,
+                      "appliedAverage": 36.5,
+                      "stats": {
+                        "24": 328.5
+                      },
+                      "appliedStats": {
+                        "24": 36.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 5,
+                      "appliedTotal": 144.5,
+                      "appliedAverage": 144.5,
+                      "stats": {
+                        "24": 1300.5
+                      },
+                      "appliedStats": {
+                        "24": 144.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 11.5,
+                      "appliedAverage": 11.5,
+                      "stats": {
+                        "24": 103.5
+                      },
+                      "appliedStats": {
+                        "24": 11.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 13.0,
+                      "appliedAverage": 13.0,
+                      "stats": {
+                        "24": 117.0
+                      },
+                      "appliedStats": {
+                        "24": 13.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 14.5,
+                      "appliedAverage": 14.5,
+                      "stats": {
+                        "24": 130.5
+                      },
+                      "appliedStats": {
+                        "24": 14.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 16.0,
+                      "appliedAverage": 16.0,
+                      "stats": {
+                        "24": 144.0
+                      },
+                      "appliedStats": {
+                        "24": 16.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "24": 94.5
+                      },
+                      "appliedStats": {
+                        "24": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 5,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "24": 171.0
+                      },
+                      "appliedStats": {
+                        "24": 19.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000023,
+              "lineupSlotId": 4,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000023,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000023,
+                  "fullName": "Uri Westerholt",
+                  "firstName": "Uri",
+                  "lastName": "Westerholt",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 1,
+                  "jersey": "33",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 91.3,
+                    "percentStarted": 73.04
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 34.5,
+                      "appliedAverage": 34.5,
+                      "stats": {
+                        "42": 310.5
+                      },
+                      "appliedStats": {
+                        "42": 34.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 246.5,
+                      "appliedAverage": 246.5,
+                      "stats": {
+                        "42": 2218.5
+                      },
+                      "appliedStats": {
+                        "42": 246.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 17.5,
+                      "appliedAverage": 17.5,
+                      "stats": {
+                        "42": 157.5
+                      },
+                      "appliedStats": {
+                        "42": 17.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 19.0,
+                      "appliedAverage": 19.0,
+                      "stats": {
+                        "42": 171.0
+                      },
+                      "appliedStats": {
+                        "42": 19.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 9.5,
+                      "appliedAverage": 9.5,
+                      "stats": {
+                        "42": 85.5
+                      },
+                      "appliedStats": {
+                        "42": 9.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 11.0,
+                      "appliedAverage": 11.0,
+                      "stats": {
+                        "42": 99.0
+                      },
+                      "appliedStats": {
+                        "42": 11.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 7.5,
+                      "appliedAverage": 7.5,
+                      "stats": {
+                        "42": 67.5
+                      },
+                      "appliedStats": {
+                        "42": 7.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "42": 126.0
+                      },
+                      "appliedStats": {
+                        "42": 14.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000024,
+              "lineupSlotId": 6,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000024,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000024,
+                  "fullName": "Vale Copperfield",
+                  "firstName": "Vale",
+                  "lastName": "Copperfield",
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 2,
+                  "jersey": "34",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 72.8,
+                    "percentStarted": 58.24
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 27.3,
+                      "appliedAverage": 27.3,
+                      "stats": {
+                        "42": 245.7
+                      },
+                      "appliedStats": {
+                        "42": 27.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 127.5,
+                      "appliedAverage": 127.5,
+                      "stats": {
+                        "42": 1147.5
+                      },
+                      "appliedStats": {
+                        "42": 127.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 10.5,
+                      "appliedAverage": 10.5,
+                      "stats": {
+                        "42": 94.5
+                      },
+                      "appliedStats": {
+                        "42": 10.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 12.0,
+                      "appliedAverage": 12.0,
+                      "stats": {
+                        "42": 108.0
+                      },
+                      "appliedStats": {
+                        "42": 12.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "42": 121.5
+                      },
+                      "appliedStats": {
+                        "42": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "42": 135.0
+                      },
+                      "appliedStats": {
+                        "42": 15.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 3.3,
+                      "appliedAverage": 3.3,
+                      "stats": {
+                        "42": 29.7
+                      },
+                      "appliedStats": {
+                        "42": 3.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 7.0,
+                      "appliedAverage": 7.0,
+                      "stats": {
+                        "42": 63.0
+                      },
+                      "appliedStats": {
+                        "42": 7.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000025,
+              "lineupSlotId": 23,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000025,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000025,
+                  "fullName": "Wren Ironside",
+                  "firstName": "Wren",
+                  "lastName": "Ironside",
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 2,
+                  "jersey": "35",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 69.5,
+                    "percentStarted": 55.6
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 31.3,
+                      "appliedAverage": 31.3,
+                      "stats": {
+                        "42": 281.7
+                      },
+                      "appliedStats": {
+                        "42": 31.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 2,
+                      "appliedTotal": 297.5,
+                      "appliedAverage": 297.5,
+                      "stats": {
+                        "42": 2677.5
+                      },
+                      "appliedStats": {
+                        "42": 297.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 9.5,
+                      "appliedAverage": 9.5,
+                      "stats": {
+                        "42": 85.5
+                      },
+                      "appliedStats": {
+                        "42": 9.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 11.0,
+                      "appliedAverage": 11.0,
+                      "stats": {
+                        "42": 99.0
+                      },
+                      "appliedStats": {
+                        "42": 11.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 12.5,
+                      "appliedAverage": 12.5,
+                      "stats": {
+                        "42": 112.5
+                      },
+                      "appliedStats": {
+                        "42": 12.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "42": 126.0
+                      },
+                      "appliedStats": {
+                        "42": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 9.3,
+                      "appliedAverage": 9.3,
+                      "stats": {
+                        "42": 83.7
+                      },
+                      "appliedStats": {
+                        "42": 9.3
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 2,
+                      "appliedTotal": 17.0,
+                      "appliedAverage": 17.0,
+                      "stats": {
+                        "42": 153.0
+                      },
+                      "appliedStats": {
+                        "42": 17.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": -16004,
+              "lineupSlotId": 16,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "ACTIVE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": -16004,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": -16004,
+                  "fullName": "Cincinnati D/ST",
+                  "firstName": "Cincinnati",
+                  "lastName": "D/ST",
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 4,
+                  "jersey": "",
+                  "injuryStatus": "ACTIVE",
+                  "injured": false,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 57.2,
+                    "percentStarted": 45.76
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 21.5,
+                      "appliedAverage": 21.5,
+                      "stats": {
+                        "99": 193.5
+                      },
+                      "appliedStats": {
+                        "99": 21.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 4,
+                      "appliedTotal": 161.5,
+                      "appliedAverage": 161.5,
+                      "stats": {
+                        "99": 1453.5
+                      },
+                      "appliedStats": {
+                        "99": 161.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 12.5,
+                      "appliedAverage": 12.5,
+                      "stats": {
+                        "99": 112.5
+                      },
+                      "appliedStats": {
+                        "99": 12.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 14.0,
+                      "appliedAverage": 14.0,
+                      "stats": {
+                        "99": 126.0
+                      },
+                      "appliedStats": {
+                        "99": 14.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 4.5,
+                      "appliedAverage": 4.5,
+                      "stats": {
+                        "99": 40.5
+                      },
+                      "appliedStats": {
+                        "99": 4.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 6.0,
+                      "appliedAverage": 6.0,
+                      "stats": {
+                        "99": 54.0
+                      },
+                      "appliedStats": {
+                        "99": 6.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 4.5,
+                      "appliedAverage": 4.5,
+                      "stats": {
+                        "99": 40.5
+                      },
+                      "appliedStats": {
+                        "99": 4.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 4,
+                      "appliedTotal": 9.0,
+                      "appliedAverage": 9.0,
+                      "stats": {
+                        "99": 81.0
+                      },
+                      "appliedStats": {
+                        "99": 9.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "playerId": 4000027,
+              "lineupSlotId": 20,
+              "acquisitionType": "DRAFT",
+              "injuryStatus": "QUESTIONABLE",
+              "status": "NORMAL",
+              "playerPoolEntry": {
+                "id": 4000027,
+                "onTeamId": 4,
+                "status": "ONTEAM",
+                "player": {
+                  "id": 4000027,
+                  "fullName": "Xander Pollworth",
+                  "firstName": "Xander",
+                  "lastName": "Pollworth",
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "proTeamId": 1,
+                  "jersey": "37",
+                  "injuryStatus": "QUESTIONABLE",
+                  "injured": true,
+                  "active": true,
+                  "ownership": {
+                    "percentOwned": 48.0,
+                    "percentStarted": 38.4
+                  },
+                  "stats": [
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 35.1,
+                      "appliedAverage": 35.1,
+                      "stats": {
+                        "24": 315.9
+                      },
+                      "appliedStats": {
+                        "24": 35.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 0,
+                      "proTeamId": 1,
+                      "appliedTotal": 178.5,
+                      "appliedAverage": 178.5,
+                      "stats": {
+                        "24": 1606.5
+                      },
+                      "appliedStats": {
+                        "24": 178.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 13.5,
+                      "appliedAverage": 13.5,
+                      "stats": {
+                        "24": 121.5
+                      },
+                      "appliedStats": {
+                        "24": 13.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 15.0,
+                      "appliedAverage": 15.0,
+                      "stats": {
+                        "24": 135.0
+                      },
+                      "appliedStats": {
+                        "24": 15.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 16.5,
+                      "appliedAverage": 16.5,
+                      "stats": {
+                        "24": 148.5
+                      },
+                      "appliedStats": {
+                        "24": 16.5
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 2,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 18.0,
+                      "appliedAverage": 18.0,
+                      "stats": {
+                        "24": 162.0
+                      },
+                      "appliedStats": {
+                        "24": 18.0
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 5.1,
+                      "appliedAverage": 5.1,
+                      "stats": {
+                        "24": 45.9
+                      },
+                      "appliedStats": {
+                        "24": 5.1
+                      }
+                    },
+                    {
+                      "seasonId": 2026,
+                      "scoringPeriodId": 3,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "proTeamId": 1,
+                      "appliedTotal": 10.0,
+                      "appliedAverage": 10.0,
+                      "stats": {
+                        "24": 90.0
+                      },
+                      "appliedStats": {
+                        "24": 10.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

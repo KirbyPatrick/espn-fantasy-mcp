@@ -1,0 +1,316 @@
+{
+  "draftDetail": {
+    "drafted": true,
+    "inProgress": false,
+    "picks": [
+      {
+        "id": 1,
+        "overallPickNumber": 1,
+        "roundId": 1,
+        "roundPickNumber": 1,
+        "teamId": 1,
+        "playerId": 4000000,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 2,
+        "overallPickNumber": 2,
+        "roundId": 1,
+        "roundPickNumber": 2,
+        "teamId": 1,
+        "playerId": 4000001,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 3,
+        "overallPickNumber": 3,
+        "roundId": 1,
+        "roundPickNumber": 3,
+        "teamId": 1,
+        "playerId": 4000002,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 4,
+        "overallPickNumber": 4,
+        "roundId": 1,
+        "roundPickNumber": 4,
+        "teamId": 1,
+        "playerId": 4000003,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 5,
+        "overallPickNumber": 5,
+        "roundId": 2,
+        "roundPickNumber": 1,
+        "teamId": 1,
+        "playerId": 4000004,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 6,
+        "overallPickNumber": 6,
+        "roundId": 2,
+        "roundPickNumber": 2,
+        "teamId": 1,
+        "playerId": -16001,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 7,
+        "overallPickNumber": 7,
+        "roundId": 2,
+        "roundPickNumber": 3,
+        "teamId": 1,
+        "playerId": 4000006,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 8,
+        "overallPickNumber": 8,
+        "roundId": 2,
+        "roundPickNumber": 4,
+        "teamId": 2,
+        "playerId": 4000007,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 9,
+        "overallPickNumber": 9,
+        "roundId": 3,
+        "roundPickNumber": 1,
+        "teamId": 2,
+        "playerId": 4000008,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 10,
+        "overallPickNumber": 10,
+        "roundId": 3,
+        "roundPickNumber": 2,
+        "teamId": 2,
+        "playerId": 4000009,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 11,
+        "overallPickNumber": 11,
+        "roundId": 3,
+        "roundPickNumber": 3,
+        "teamId": 2,
+        "playerId": 4000010,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 12,
+        "overallPickNumber": 12,
+        "roundId": 3,
+        "roundPickNumber": 4,
+        "teamId": 2,
+        "playerId": 4000011,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 13,
+        "overallPickNumber": 13,
+        "roundId": 4,
+        "roundPickNumber": 1,
+        "teamId": 2,
+        "playerId": -16002,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 14,
+        "overallPickNumber": 14,
+        "roundId": 4,
+        "roundPickNumber": 2,
+        "teamId": 2,
+        "playerId": 4000013,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 15,
+        "overallPickNumber": 15,
+        "roundId": 4,
+        "roundPickNumber": 3,
+        "teamId": 3,
+        "playerId": 4000014,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 16,
+        "overallPickNumber": 16,
+        "roundId": 4,
+        "roundPickNumber": 4,
+        "teamId": 3,
+        "playerId": 4000015,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 17,
+        "overallPickNumber": 17,
+        "roundId": 5,
+        "roundPickNumber": 1,
+        "teamId": 3,
+        "playerId": 4000016,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 18,
+        "overallPickNumber": 18,
+        "roundId": 5,
+        "roundPickNumber": 2,
+        "teamId": 3,
+        "playerId": 4000017,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 19,
+        "overallPickNumber": 19,
+        "roundId": 5,
+        "roundPickNumber": 3,
+        "teamId": 3,
+        "playerId": 4000018,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 20,
+        "overallPickNumber": 20,
+        "roundId": 5,
+        "roundPickNumber": 4,
+        "teamId": 3,
+        "playerId": -16003,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 21,
+        "overallPickNumber": 21,
+        "roundId": 6,
+        "roundPickNumber": 1,
+        "teamId": 3,
+        "playerId": 4000020,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 22,
+        "overallPickNumber": 22,
+        "roundId": 6,
+        "roundPickNumber": 2,
+        "teamId": 4,
+        "playerId": 4000021,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 23,
+        "overallPickNumber": 23,
+        "roundId": 6,
+        "roundPickNumber": 3,
+        "teamId": 4,
+        "playerId": 4000022,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 24,
+        "overallPickNumber": 24,
+        "roundId": 6,
+        "roundPickNumber": 4,
+        "teamId": 4,
+        "playerId": 4000023,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 25,
+        "overallPickNumber": 25,
+        "roundId": 7,
+        "roundPickNumber": 1,
+        "teamId": 4,
+        "playerId": 4000024,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 26,
+        "overallPickNumber": 26,
+        "roundId": 7,
+        "roundPickNumber": 2,
+        "teamId": 4,
+        "playerId": 4000025,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 27,
+        "overallPickNumber": 27,
+        "roundId": 7,
+        "roundPickNumber": 3,
+        "teamId": 4,
+        "playerId": -16004,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      },
+      {
+        "id": 28,
+        "overallPickNumber": 28,
+        "roundId": 7,
+        "roundPickNumber": 4,
+        "teamId": 4,
+        "playerId": 4000027,
+        "bidAmount": 0,
+        "keeper": false,
+        "nominatingTeamId": 0
+      }
+    ]
+  }
+}

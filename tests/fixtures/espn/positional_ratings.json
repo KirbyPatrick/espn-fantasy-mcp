@@ -1,0 +1,186 @@
+{
+  "positionAgainstOpponent": {
+    "positionalRatings": {
+      "1": {
+        "ratingsByOpponent": {
+          "1": {
+            "rank": 5,
+            "average": 11.0
+          },
+          "2": {
+            "rank": 8,
+            "average": 12.0
+          },
+          "3": {
+            "rank": 11,
+            "average": 13.0
+          },
+          "4": {
+            "rank": 14,
+            "average": 14.0
+          },
+          "5": {
+            "rank": 17,
+            "average": 15.0
+          },
+          "6": {
+            "rank": 20,
+            "average": 16.0
+          },
+          "7": {
+            "rank": 23,
+            "average": 17.0
+          },
+          "8": {
+            "rank": 26,
+            "average": 18.0
+          }
+        }
+      },
+      "2": {
+        "ratingsByOpponent": {
+          "1": {
+            "rank": 6,
+            "average": 11.0
+          },
+          "2": {
+            "rank": 9,
+            "average": 12.0
+          },
+          "3": {
+            "rank": 12,
+            "average": 13.0
+          },
+          "4": {
+            "rank": 15,
+            "average": 14.0
+          },
+          "5": {
+            "rank": 18,
+            "average": 15.0
+          },
+          "6": {
+            "rank": 21,
+            "average": 16.0
+          },
+          "7": {
+            "rank": 24,
+            "average": 17.0
+          },
+          "8": {
+            "rank": 27,
+            "average": 18.0
+          }
+        }
+      },
+      "3": {
+        "ratingsByOpponent": {
+          "1": {
+            "rank": 7,
+            "average": 11.0
+          },
+          "2": {
+            "rank": 10,
+            "average": 12.0
+          },
+          "3": {
+            "rank": 13,
+            "average": 13.0
+          },
+          "4": {
+            "rank": 16,
+            "average": 14.0
+          },
+          "5": {
+            "rank": 19,
+            "average": 15.0
+          },
+          "6": {
+            "rank": 22,
+            "average": 16.0
+          },
+          "7": {
+            "rank": 25,
+            "average": 17.0
+          },
+          "8": {
+            "rank": 28,
+            "average": 18.0
+          }
+        }
+      },
+      "4": {
+        "ratingsByOpponent": {
+          "1": {
+            "rank": 8,
+            "average": 11.0
+          },
+          "2": {
+            "rank": 11,
+            "average": 12.0
+          },
+          "3": {
+            "rank": 14,
+            "average": 13.0
+          },
+          "4": {
+            "rank": 17,
+            "average": 14.0
+          },
+          "5": {
+            "rank": 20,
+            "average": 15.0
+          },
+          "6": {
+            "rank": 23,
+            "average": 16.0
+          },
+          "7": {
+            "rank": 26,
+            "average": 17.0
+          },
+          "8": {
+            "rank": 29,
+            "average": 18.0
+          }
+        }
+      },
+      "16": {
+        "ratingsByOpponent": {
+          "1": {
+            "rank": 20,
+            "average": 11.0
+          },
+          "2": {
+            "rank": 23,
+            "average": 12.0
+          },
+          "3": {
+            "rank": 26,
+            "average": 13.0
+          },
+          "4": {
+            "rank": 29,
+            "average": 14.0
+          },
+          "5": {
+            "rank": 32,
+            "average": 15.0
+          },
+          "6": {
+            "rank": 3,
+            "average": 16.0
+          },
+          "7": {
+            "rank": 6,
+            "average": 17.0
+          },
+          "8": {
+            "rank": 9,
+            "average": 18.0
+          }
+        }
+      }
+    }
+  }
+}
