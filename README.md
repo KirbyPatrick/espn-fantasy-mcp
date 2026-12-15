@@ -12,12 +12,22 @@ The Model Context Protocol is an open standard that lets an AI assistant call ex
 
 ## Status
 
-Early development. See the roadmap below.
+Early development. Three read-only tools work today over stdio (local use with Claude Desktop). The self-hosted HTTP mode is next. See the roadmap below.
+
+## Tools
+
+| Tool | What it returns |
+| --- | --- |
+| `get_my_roster` | Your roster, starters first: position, NFL team, lineup slot, injury status, this week's opponent (or BYE), season and average points, ownership |
+| `get_matchup` | Your matchup for any week (default: current): both records and scores, and both full lineups with each player's points that week |
+| `get_free_agents` | Available players, most owned first, with an optional position filter (QB, RB, WR, TE, K, D/ST) |
+
+ESPN projections are deliberately left out of every tool. The server keeps them internally so their accuracy can be scored against other sources later, but Claude never sees them, so its advice rests on real points, usage, injuries, and matchups instead.
 
 ## Tech stack
 
 1. Python 3.11+, managed with [uv](https://docs.astral.sh/uv/)
-2. [FastMCP](https://github.com/modelcontextprotocol/python-sdk) from the official MCP Python SDK, over streamable HTTP
+2. [FastMCP](https://github.com/modelcontextprotocol/python-sdk) from the official MCP Python SDK: stdio for local use, streamable HTTP for self-hosting (in progress)
 3. [espn-api](https://github.com/cwendt94/espn-api) for league data (public and private leagues)
 4. pandas and numpy for analysis
 5. pytest with saved ESPN responses as fixtures, so tests run offline
@@ -32,7 +42,30 @@ uv sync
 cp .env.example .env
 ```
 
-Then edit `.env` with your league ID, season, team ID, and (for private leagues) the `espn_s2` and `SWID` cookies from your browser.
+Then edit `.env` with your league ID, season, team ID, and (for private leagues) the `espn_s2` and `SWID` cookies from your browser. Never paste these values anywhere else.
+
+Check that it starts:
+
+```
+uv run espn-fantasy-mcp --version
+```
+
+## Connect to Claude Desktop
+
+Add this to Claude Desktop's config file (Settings, Developer, Edit Config), replacing the path with where you cloned the repo, then restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "espn-fantasy": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/espn-fantasy-mcp", "run", "espn-fantasy-mcp"]
+    }
+  }
+}
+```
+
+On Windows, write the path with double backslashes, like `C:\\Users\\you\\code\\espn-fantasy-mcp`. Then ask Claude something like "Show me my fantasy roster" or "Who's on my opponent's team this week?"
 
 ## Development
 
@@ -45,7 +78,7 @@ uv run pytest
 ## Roadmap
 
 1. Core MCP server: read-only tools for roster, standings, matchups, free agents, player status, and league settings
-2. Pair with a community stats MCP for game logs and usage data
+2. Aggregate multiple trusted stats sources (game logs, usage, injuries, weather), weighting each by how accurate it proves over time
 3. Smarter tools: SQLite history, RAG over league history and rules, FAAB bid suggestions, trade analyzer, win-odds simulation, defense strength, game-day weather
 4. Automation: headless Claude agent posting a weekly newsletter and alerts to Discord
 5. Offseason tools: keeper value calculator and draft prep
@@ -53,7 +86,8 @@ uv run pytest
 ## Security
 
 1. Secrets live only in `.env`, which is never committed.
-2. The MCP server requires a bearer token on every request.
+2. In self-hosted HTTP mode, the MCP server will require a bearer token on every request.
+3. Tests run against a fictional league and never call ESPN.
 
 ## License
 

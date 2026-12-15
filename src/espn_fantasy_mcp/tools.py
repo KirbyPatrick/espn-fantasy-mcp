@@ -1,0 +1,48 @@
+"""The MCP tools as plain functions, so they are easy to test without a running server.
+
+Each tool calls the ESPN source and then removes every projection field before returning.
+ESPN projections are stored for later accuracy scoring, but Claude never sees them, so it
+cannot anchor on them when giving lineup advice.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from espn_fantasy_mcp.sources.espn import POSITIONS, EspnSource
+
+MAX_FREE_AGENTS = 100
+
+
+def strip_projections(value: Any) -> Any:
+    """Return a copy of value with every "projection" key removed, at any depth."""
+    if isinstance(value, dict):
+        return {k: strip_projections(v) for k, v in value.items() if k != "projection"}
+    if isinstance(value, list):
+        return [strip_projections(v) for v in value]
+    return value
+
+
+def get_my_roster(source: EspnSource) -> dict:
+    """My team's roster: starters first, then bench and IR."""
+    return strip_projections(source.roster())
+
+
+def get_matchup(source: EspnSource, week: int | None = None) -> dict:
+    """My matchup for a week (default: current week), with scores and both lineups."""
+    if week is not None and week < 1:
+        raise ValueError("week must be 1 or higher")
+    return strip_projections(source.matchup(week=week))
+
+
+def get_free_agents(source: EspnSource, position: str | None = None, limit: int = 25) -> dict:
+    """Available players, most owned first, optionally filtered by position."""
+    if position is not None:
+        position = position.strip().upper()
+        if position in ("DST", "DEF"):
+            position = "D/ST"
+        if position not in POSITIONS:
+            raise ValueError(f"position must be one of {', '.join(POSITIONS)}")
+    if not 1 <= limit <= MAX_FREE_AGENTS:
+        raise ValueError(f"limit must be between 1 and {MAX_FREE_AGENTS}")
+    return strip_projections(source.free_agents(position=position, limit=limit))
