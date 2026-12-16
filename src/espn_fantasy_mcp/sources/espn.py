@@ -7,7 +7,9 @@ sources later. Tools must never return that field (see tools.py).
 
 from __future__ import annotations
 
+import difflib
 import json
+import re
 from datetime import UTC, datetime
 
 from espn_api.football import League
@@ -56,6 +58,15 @@ PENDING_NOTE = (
 
 def _round(value) -> float:
     return round(float(value or 0), 1)
+
+
+MAX_NAME_MATCHES = 10
+UPCOMING_WEEKS = 3
+
+
+def _normalize_name(name: str) -> str:
+    """Lowercase, drop punctuation, collapse spaces: "D.J. Moore Jr." -> "dj moore jr"."""
+    return " ".join(re.sub(r"[^a-z0-9/ ]", "", name.lower()).split())
 
 
 def _iso(epoch_ms) -> str | None:
@@ -466,6 +477,119 @@ class EspnSource:
                 "seeding_tiebreaker": s.playoff_seed_tie_rule,
             },
             "teams": rows,
+        }
+
+    def find_players(self, query: str) -> list[tuple[int, str]]:
+        """Players whose name matches the query: exact first, then partial. Ignores case and
+        punctuation. espn-api's own name map keeps only one player per name, so this builds
+        its own from the id-to-name entries."""
+        players = [
+            (pid, name) for pid, name in self.league.player_map.items() if isinstance(pid, int)
+        ]
+        wanted = _normalize_name(query)
+        exact = [p for p in players if _normalize_name(p[1]) == wanted]
+        if exact:
+            return exact
+        return [p for p in players if wanted and wanted in _normalize_name(p[1])]
+
+    def player_details(self, query: str) -> dict:
+        """One player's status, ownership, fantasy team, game log, and upcoming schedule."""
+        matches = self.find_players(query)
+        if not matches:
+            names = {
+                _normalize_name(n): n
+                for pid, n in self.league.player_map.items()
+                if isinstance(pid, int)
+            }
+            close = difflib.get_close_matches(_normalize_name(query), list(names), n=5, cutoff=0.7)
+            return {
+                "found": False,
+                "query": query,
+                "did_you_mean": [names[c] for c in close],
+            }
+        if len(matches) > 1:
+            return {
+                "found": False,
+                "query": query,
+                "matches": sorted(name for _pid, name in matches)[:MAX_NAME_MATCHES],
+                "note": "Several players match. Ask again with one of these full names.",
+            }
+
+        p = self.league.player_info(playerId=matches[0][0])
+        if isinstance(p, list):  # espn-api returns a list when ESPN sends back more than one
+            p = p[0]
+        week = self.current_week
+        owner = self.league.get_team_data(p.onTeamId) if p.onTeamId else None
+
+        def opponent(w: int) -> str:
+            game = p.schedule.get(str(w))
+            return game["team"] if game else "BYE"
+
+        game_log = []
+        for w in range(1, week + 1):
+            stats = p.stats.get(w, {})
+            if "points" not in stats and opponent(w) != "BYE":
+                continue  # no actual stats yet (game not played, or player not active)
+            game_log.append(
+                {
+                    "week": w,
+                    "opponent": opponent(w),
+                    "points": _round(stats.get("points")),
+                    # Raw stats (targets, receptions, carries, yards, and more): role and volume.
+                    "stats": {k: v for k, v in (stats.get("breakdown") or {}).items() if v},
+                    "projection": {"points": _round(stats.get("projected_points"))},
+                }
+            )
+
+        # A week inside the NFL schedule with no game is a bye. Weeks past the last scheduled
+        # game are unknown (or the season is over), so they are left out.
+        last_scheduled = max((int(k) for k in p.schedule), default=0)
+        bye = next((w for w in range(1, last_scheduled + 1) if str(w) not in p.schedule), None)
+        upcoming = []
+        for w in range(week + 1, min(week + UPCOMING_WEEKS, last_scheduled) + 1):
+            game = p.schedule.get(str(w))
+            upcoming.append(
+                {
+                    "week": w,
+                    "opponent": game["team"] if game else "BYE",
+                    # espn-api gives local time with no zone; astimezone() adds the offset.
+                    "kickoff": game["date"].astimezone().isoformat(timespec="minutes")
+                    if game
+                    else None,
+                }
+            )
+
+        return {
+            "found": True,
+            "week": week,
+            "player": {
+                "player_id": p.playerId,
+                "name": p.name,
+                "position": p.position,
+                "nfl_team": p.proTeam,
+                "injury_status": p.injuryStatus or "ACTIVE",
+                "eligible_slots": [s for s in p.eligibleSlots if s not in ("BE", "IR", "")],
+                "fantasy_team": (
+                    {
+                        "team_id": owner.team_id,
+                        "name": owner.team_name,
+                        "is_me": owner.team_id == self.settings.team_id,
+                    }
+                    if owner
+                    else None
+                ),
+                "percent_owned": _round(p.percent_owned),
+                "percent_started": _round(p.percent_started),
+                "season_points": _round(p.total_points),
+                "avg_points": _round(p.avg_points),
+                "bye_week": bye,
+                "projection": {
+                    "season_points": _round(p.projected_total_points),
+                    "avg_points": _round(p.projected_avg_points),
+                },
+            },
+            "game_log": game_log,
+            "upcoming": upcoming,
         }
 
     def faab_budget(self, team_id: int | None = None) -> dict:

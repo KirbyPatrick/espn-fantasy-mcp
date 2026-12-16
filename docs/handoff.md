@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_league_standings pull request).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_player_details pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -45,12 +45,13 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 8. `get_faab_budget` (merged): league budget and minimum bid, my spent and remaining, what is left if all my pending bids win, and every team's remaining budget (most first). Returns `uses_faab: false` for leagues without FAAB. Verified against a real league. 41 tests pass.
 9. `get_league_settings` (merged): starting slots with friendly names (`OP` is Superflex, `RB/WR/TE` is FLEX), bench, roster size, IR slots (ESPN gives no IR eligibility rules, and the tool says so), FAAB and waiver rules (ESPN's pickup limit of -1 becomes `null`, meaning none), season format, trade deadline, keepers, points per reception, and every nonzero scoring rule. Verified against a real league. 45 tests pass.
 10. `get_roster_depth` (merged): per position, starting slots and the available, at-risk (QUESTIONABLE, DOUBTFUL), and unavailable players (pending drop, IR slot, OUT, INJURY_RESERVE, SUSPENSION, or bye, in that order of precedence), as Name (POS, TEAM). Flex slots are filled greedily from leftovers, most restrictive first; Superflex prefers a QB. Every unfillable slot is listed under `shortfalls`. Verified against a real league. 48 tests pass.
-11. `get_league_standings` (branch `feat/league-standings`): teams in playoff-seed order (final rank once ESPN sets it) with record, points for and against, differential, points-for rank, streak, division, waiver priority, and playoff position, plus season context. ESPN's simulated playoff odds are a projection, kept under `projection` and stripped. Verified against a real league. 52 tests pass.
+11. `get_league_standings` (merged): teams in playoff-seed order (final rank once ESPN sets it) with record, points for and against, differential, points-for rank, streak, division, waiver priority, and playoff position, plus season context. ESPN's simulated playoff odds are a projection, kept under `projection` and stripped. Verified against a real league. 52 tests pass.
+12. `get_player_details(name)` (branch `feat/player-details`): name lookup ignores case and punctuation, accepts partial names, returns all matches when ambiguous (espn-api's own name map keeps only one player per name, so the source builds its own), and suggests close names for typos. Returns injury status, fantasy team, ownership, bye week, a weekly game log with raw stats (targets, receptions, carries, yards) and the next three opponents with kickoff times including a time zone offset. Projections are stripped. Known ESPN quirk: unscheduled late-season games carry placeholder kickoff times, so do not trust kickoff times for weeks the NFL has not finalized (matters for future weather alerts). Verified against a real league. 62 tests pass.
 
 ## What's next
 
 1. The four planned waiver tools are done (see "Planned tools").
-2. League standings is done. Next: player details and injury status (look up by name), confirmed by the user on 2026-12-16.
+2. League standings and player details are done, which completes the Phase 1, step 3 read-only tool list.
 3. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
 4. The finished tools are connected to Claude Desktop on the user's PC over stdio and work with their real league. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
