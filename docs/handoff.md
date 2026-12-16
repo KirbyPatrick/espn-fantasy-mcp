@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_pending_transactions pull request).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_faab_budget pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -42,10 +42,11 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 5. README: tool table and Claude Desktop setup (stdio, via `uv --directory <repo> run espn-fantasy-mcp`).
 6. `get_pending_transactions` (branch `feat/waiver-tools`): my unprocessed waiver claims with bid, date filed, and the players each adds and drops. `get_my_roster` now marks `pending_drop` on players in those claims, and the server instructions tell Claude to check pending claims before waiver or lineup advice. Verified against a real league. 38 tests pass.
 7. ESPN quirks the source layer handles (see `EspnSource._pending`): ESPN only shows the owner's own pending claims; an unprocessed claim can be listed under two scoring periods, so the source reads this week and last and dedupes by id; and a processed claim stays marked PENDING, with a separate EXECUTED, CANCELED, or FAILED record whose `relatedTransactionId` points back to it, so any claim with such a record is skipped.
+8. `get_faab_budget` (branch `feat/faab-budget`): league budget and minimum bid, my spent and remaining, what is left if all my pending bids win, and every team's remaining budget (most first). Returns `uses_faab: false` for leagues without FAAB. Verified against a real league. 41 tests pass.
 
 ## What's next
 
-1. Finish the remaining planned tools (see "Planned tools"), following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests): `get_faab_budget`, `get_league_settings`, then `get_roster_depth`.
+1. Finish the remaining planned tools (see "Planned tools"), following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests): `get_league_settings`, then `get_roster_depth`.
 2. After those, two more read-only tools the user confirmed on 2026-12-16: league standings, and player details and injury status (look up by name).
 3. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
 4. The finished tools are connected to Claude Desktop on the user's PC over stdio and work with their real league. After a server change, Claude Desktop must be fully quit and reopened to load it.
@@ -59,7 +60,7 @@ Requirements for every step:
 
 ## Planned tools (added Dec 15, 2026)
 1. get_league_settings: roster slots, IR rules, FAAB rules
-2. get_faab_budget: remaining FAAB budget
+2. get_faab_budget: remaining FAAB budget (done)
 3. get_pending_transactions: unprocessed claims and drops (done)
 4. get_roster_depth: players per position vs starters needed
 

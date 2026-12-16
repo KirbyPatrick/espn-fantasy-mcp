@@ -42,6 +42,14 @@ def create_server(source: EspnSource) -> FastMCP:
         return tools.get_pending_transactions(source)
 
     @mcp.tool()
+    def get_faab_budget() -> dict:
+        """Get FAAB (free agent acquisition budget) money: the league's total budget and
+        minimum bid, how much I have spent and have left, what I would have left if all my
+        pending bids win, and every team's remaining budget, most first. Use it before
+        suggesting a waiver bid or judging how much rivals can outbid me."""
+        return tools.get_faab_budget(source)
+
+    @mcp.tool()
     def get_matchup(week: int | None = None) -> dict:
         """Get my fantasy matchup for a week (default: the current week): both teams' records
         and scores, and both full lineups with each player's points that week, injury status,

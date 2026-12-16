@@ -40,6 +40,11 @@ def get_pending_transactions(source: EspnSource) -> dict:
     return strip_projections(source.pending_transactions())
 
 
+def get_faab_budget(source: EspnSource) -> dict:
+    """FAAB left for me (also after pending bids) and for every team in the league."""
+    return strip_projections(source.faab_budget())
+
+
 def get_free_agents(source: EspnSource, position: str | None = None, limit: int = 25) -> dict:
     """Available players, most owned first, optionally filtered by position."""
     if position is not None:
