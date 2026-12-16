@@ -19,6 +19,19 @@ BENCH_SLOTS = ("BE", "IR")
 
 # Transaction types that can sit unprocessed. Lineup moves ("ROSTER") always execute at once.
 PENDING_TYPES = ("WAIVER", "FREEAGENT")
+# ESPN lineup slot labels (from espn-api) mapped to names a fantasy player would recognize.
+SLOT_NAMES = {
+    "OP": "SUPERFLEX (QB/RB/WR/TE)",
+    "RB/WR/TE": "FLEX (RB/WR/TE)",
+    "RB/WR": "FLEX (RB/WR)",
+    "WR/TE": "FLEX (WR/TE)",
+}
+NON_STARTING_SLOTS = ("BE", "IR")
+SCORING_STAT_RECEPTION = 53
+IR_NOTE = (
+    "ESPN's league settings give only the number of IR slots, not which injury statuses "
+    "qualify. Check the league's IR rules before planning an IR move."
+)
 PENDING_NOTE = (
     "Players in 'drops' are still on the ESPN roster until waivers process. Treat them as "
     "gone when giving advice. ESPN only shows your own pending claims, never other teams'."
@@ -256,6 +269,57 @@ class EspnSource:
             "team_id": team_id,
             "claims": claims,
             "note": PENDING_NOTE,
+        }
+
+    def league_settings(self) -> dict:
+        """Lineup slots, roster limits, IR, FAAB and waiver rules, season format, and scoring."""
+        s = self.league.settings
+        counts = {label: n for label, n in s.position_slot_counts.items() if n}
+        starters = [
+            {"slot": SLOT_NAMES.get(label, label), "count": n}
+            for label, n in counts.items()
+            if label not in NON_STARTING_SLOTS
+        ]
+        bench = counts.get("BE", 0)
+        scoring = [
+            {"stat": item["label"], "abbr": item["abbr"], "points": item["points"]}
+            for item in s.scoring_format
+            if item.get("points")
+        ]
+        reception = next(
+            (i["points"] for i in s.scoring_format if i.get("id") == SCORING_STAT_RECEPTION), 0
+        )
+        limit = s.acquisition_limit
+        return {
+            "team_count": s.team_count,
+            "lineup": {
+                "starting_slots": starters,
+                "starters": sum(slot["count"] for slot in starters),
+                "bench": bench,
+                "roster_size": sum(slot["count"] for slot in starters) + bench,
+            },
+            "ir": {"slots": counts.get("IR", 0), "note": IR_NOTE},
+            "acquisitions": {
+                "uses_faab": s.faab,
+                "faab_budget": s.acquisition_budget if s.faab else None,
+                "minimum_bid": s.minimum_bid if s.faab else None,
+                "season_pickup_limit": None if limit is None or limit < 0 else limit,
+                "waiver_process_days": s.waiver_process_days,
+                "waiver_process_hour": s.waiver_process_hour,
+            },
+            "season": {
+                "regular_season_weeks": s.reg_season_count,
+                "playoff_teams": s.playoff_team_count,
+                "weeks_per_playoff_round": s.playoff_matchup_period_length,
+                "trade_deadline": _iso(s.trade_deadline),
+                "trade_veto_votes_required": s.veto_votes_required,
+                "keepers_per_team": s.keeper_count,
+            },
+            "scoring": {
+                "type": s.scoring_type,
+                "points_per_reception": reception,
+                "rules": scoring,
+            },
         }
 
     def faab_budget(self, team_id: int | None = None) -> dict:

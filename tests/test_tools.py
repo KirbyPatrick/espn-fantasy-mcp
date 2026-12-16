@@ -99,6 +99,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_free_agents(source),
         tools.get_pending_transactions(source),
         tools.get_faab_budget(source),
+        tools.get_league_settings(source),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -118,6 +119,7 @@ def test_server_registers_every_tool(source):
         "get_free_agents",
         "get_pending_transactions",
         "get_faab_budget",
+        "get_league_settings",
     }
 
 
@@ -187,3 +189,46 @@ def test_faab_budget_lists_every_team_most_first(source):
 def test_faab_budget_when_league_has_no_faab(source, monkeypatch):
     monkeypatch.setattr(source.league.settings, "faab", False)
     assert tools.get_faab_budget(source)["uses_faab"] is False
+
+
+def test_league_settings_lineup_uses_friendly_slot_names(source):
+    lineup = tools.get_league_settings(source)["lineup"]
+    slots = {slot["slot"]: slot["count"] for slot in lineup["starting_slots"]}
+    assert slots == {
+        "QB": 1,
+        "RB": 1,
+        "WR": 1,
+        "TE": 1,
+        "SUPERFLEX (QB/RB/WR/TE)": 1,
+        "D/ST": 1,
+        "FLEX (RB/WR/TE)": 1,
+    }
+    assert (lineup["starters"], lineup["bench"], lineup["roster_size"]) == (7, 1, 8)
+
+
+def test_league_settings_ir_and_acquisitions(source):
+    result = tools.get_league_settings(source)
+    assert result["ir"]["slots"] == 1
+    assert "IR" in result["ir"]["note"]
+    acquisitions = result["acquisitions"]
+    assert acquisitions["uses_faab"] is True
+    assert (acquisitions["faab_budget"], acquisitions["minimum_bid"]) == (100, 0)
+    assert acquisitions["season_pickup_limit"] is None, "ESPN's -1 means no limit"
+    assert acquisitions["waiver_process_days"] == ["WEDNESDAY"]
+
+
+def test_league_settings_season(source):
+    season = tools.get_league_settings(source)["season"]
+    assert season["regular_season_weeks"] == 14
+    assert season["playoff_teams"] == 2
+    assert season["trade_deadline"].startswith("2026-11-22")
+    assert season["keepers_per_team"] == 0
+
+
+def test_league_settings_scoring(source):
+    scoring = tools.get_league_settings(source)["scoring"]
+    assert scoring["type"] == "H2H_POINTS"
+    assert scoring["points_per_reception"] == 1.0
+    rules = {rule["abbr"]: rule["points"] for rule in scoring["rules"]}
+    assert rules["FGY"] == 0.1, "kicker distance scoring must come through"
+    assert rules["REC"] == 1.0

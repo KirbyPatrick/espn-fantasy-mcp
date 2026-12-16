@@ -40,6 +40,11 @@ def get_pending_transactions(source: EspnSource) -> dict:
     return strip_projections(source.pending_transactions())
 
 
+def get_league_settings(source: EspnSource) -> dict:
+    """League rules: lineup slots, roster size, IR, FAAB and waivers, season, and scoring."""
+    return strip_projections(source.league_settings())
+
+
 def get_faab_budget(source: EspnSource) -> dict:
     """FAAB left for me (also after pending bids) and for every team in the league."""
     return strip_projections(source.faab_budget())

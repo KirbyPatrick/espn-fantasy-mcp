@@ -42,6 +42,15 @@ def create_server(source: EspnSource) -> FastMCP:
         return tools.get_pending_transactions(source)
 
     @mcp.tool()
+    def get_league_settings() -> dict:
+        """Get the league's rules: starting lineup slots (including FLEX and SUPERFLEX),
+        bench size, roster size, IR slots, FAAB budget and minimum bid, pickup limits, waiver
+        processing days, regular season length, playoff teams, trade deadline, keepers, and
+        every scoring rule (points per reception, kicker scoring, and more). Check it before
+        advice that depends on lineup or scoring rules."""
+        return tools.get_league_settings(source)
+
+    @mcp.tool()
     def get_faab_budget() -> dict:
         """Get FAAB (free agent acquisition budget) money: the league's total budget and
         minimum bid, how much I have spent and have left, what I would have left if all my
