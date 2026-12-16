@@ -28,6 +28,22 @@ SLOT_NAMES = {
 }
 NON_STARTING_SLOTS = ("BE", "IR")
 SCORING_STAT_RECEPTION = 53
+
+# Which positions can fill each flex-style slot. Any other starting slot is a dedicated
+# position slot whose label matches the player's position.
+FLEX_ELIGIBILITY = {
+    "RB/WR": ("RB", "WR"),
+    "WR/TE": ("WR", "TE"),
+    "RB/WR/TE": ("RB", "WR", "TE"),
+    "OP": ("QB", "RB", "WR", "TE"),
+}
+UNAVAILABLE_STATUSES = ("OUT", "INJURY_RESERVE", "SUSPENSION")
+AT_RISK_STATUSES = ("QUESTIONABLE", "DOUBTFUL")
+DEPTH_NOTE = (
+    "Available means not OUT, on injured reserve, suspended, on bye this week, in an IR slot, "
+    "or a pending drop. QUESTIONABLE and DOUBTFUL players count as available but are listed "
+    "under at_risk. Flex slots are filled with players left over after dedicated slots."
+)
 IR_NOTE = (
     "ESPN's league settings give only the number of IR slots, not which injury statuses "
     "qualify. Check the league's IR rules before planning an IR move."
@@ -320,6 +336,94 @@ class EspnSource:
                 "points_per_reception": reception,
                 "rules": scoring,
             },
+        }
+
+    def roster_depth(self, team_id: int | None = None) -> dict:
+        """Available players per position against the starting slots they need to fill."""
+        roster = self.roster(team_id)
+        counts = {
+            label: n
+            for label, n in self.league.settings.position_slot_counts.items()
+            if n and label not in NON_STARTING_SLOTS
+        }
+        dedicated = {label: n for label, n in counts.items() if label not in FLEX_ELIGIBILITY}
+        flex = {label: n for label, n in counts.items() if label in FLEX_ELIGIBILITY}
+
+        by_position: dict[str, dict] = {}
+        for p in roster["players"]:
+            entry = by_position.setdefault(
+                p["position"], {"available": [], "at_risk": [], "unavailable": []}
+            )
+            label = f"{p['name']} ({p['position']}, {p['nfl_team']})"
+            status = p["injury_status"]
+            if p["pending_drop"]:
+                reason = "pending drop"
+            elif p["lineup_slot"] == "IR":
+                reason = "IR slot"
+            elif status in UNAVAILABLE_STATUSES:
+                reason = status
+            elif p["opponent"] == "BYE":
+                reason = "BYE"
+            else:
+                reason = None
+            if reason:
+                entry["unavailable"].append({"player": label, "reason": reason})
+                continue
+            entry["available"].append(label)
+            if status in AT_RISK_STATUSES:
+                entry["at_risk"].append({"player": label, "status": status})
+
+        shortfalls = []
+        positions = []
+        leftover: dict[str, int] = {}
+        for position in sorted(set(dedicated) | set(by_position)):
+            entry = by_position.get(position, {"available": [], "at_risk": [], "unavailable": []})
+            slots = dedicated.get(position, 0)
+            available = len(entry["available"])
+            leftover[position] = max(available - slots, 0)
+            if available < slots:
+                shortfalls.append(f"{position}: {available} available for {slots} starting slots")
+            positions.append(
+                {
+                    "position": position,
+                    "starting_slots": slots,
+                    "available_count": available,
+                    **entry,
+                }
+            )
+
+        # Fill the most restrictive flex slots first. Superflex prefers a QB when one is left,
+        # since that is the point of the slot in most leagues.
+        flex_rows = []
+        for label in sorted(flex, key=lambda name: len(FLEX_ELIGIBILITY[name])):
+            eligible = FLEX_ELIGIBILITY[label]
+            filled_by: dict[str, int] = {}
+            for _ in range(flex[label]):
+                options = [pos for pos in eligible if leftover.get(pos, 0) > 0]
+                if not options:
+                    break
+                pick = (
+                    "QB"
+                    if label == "OP" and "QB" in options
+                    else max(options, key=lambda pos: leftover[pos])
+                )
+                leftover[pick] -= 1
+                filled_by[pick] = filled_by.get(pick, 0) + 1
+            name = SLOT_NAMES.get(label, label)
+            fillable = sum(filled_by.values())
+            if fillable < flex[label]:
+                shortfalls.append(f"{name}: {fillable} of {flex[label]} slots can be filled")
+            flex_rows.append(
+                {"slot": name, "slots": flex[label], "fillable": fillable, "filled_by": filled_by}
+            )
+
+        return {
+            "week": roster["week"],
+            "team": roster["team"],
+            "positions": positions,
+            "flex": flex_rows,
+            "shortfalls": shortfalls,
+            "note": DEPTH_NOTE,
         }
 
     def faab_budget(self, team_id: int | None = None) -> dict:

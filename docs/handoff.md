@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_league_settings pull request).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_roster_depth pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -43,11 +43,12 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 6. `get_pending_transactions` (merged): my unprocessed waiver claims with bid, date filed, and the players each adds and drops. `get_my_roster` now marks `pending_drop` on players in those claims, and the server instructions tell Claude to check pending claims before waiver or lineup advice. Verified against a real league. 38 tests pass.
 7. ESPN quirks the source layer handles (see `EspnSource._pending`): ESPN only shows the owner's own pending claims; an unprocessed claim can be listed under two scoring periods, so the source reads this week and last and dedupes by id; and a processed claim stays marked PENDING, with a separate EXECUTED, CANCELED, or FAILED record whose `relatedTransactionId` points back to it, so any claim with such a record is skipped.
 8. `get_faab_budget` (merged): league budget and minimum bid, my spent and remaining, what is left if all my pending bids win, and every team's remaining budget (most first). Returns `uses_faab: false` for leagues without FAAB. Verified against a real league. 41 tests pass.
-9. `get_league_settings` (branch `feat/league-settings`): starting slots with friendly names (`OP` is Superflex, `RB/WR/TE` is FLEX), bench, roster size, IR slots (ESPN gives no IR eligibility rules, and the tool says so), FAAB and waiver rules (ESPN's pickup limit of -1 becomes `null`, meaning none), season format, trade deadline, keepers, points per reception, and every nonzero scoring rule. Verified against a real league. 45 tests pass.
+9. `get_league_settings` (merged): starting slots with friendly names (`OP` is Superflex, `RB/WR/TE` is FLEX), bench, roster size, IR slots (ESPN gives no IR eligibility rules, and the tool says so), FAAB and waiver rules (ESPN's pickup limit of -1 becomes `null`, meaning none), season format, trade deadline, keepers, points per reception, and every nonzero scoring rule. Verified against a real league. 45 tests pass.
+10. `get_roster_depth` (branch `feat/roster-depth`): per position, starting slots and the available, at-risk (QUESTIONABLE, DOUBTFUL), and unavailable players (pending drop, IR slot, OUT, INJURY_RESERVE, SUSPENSION, or bye, in that order of precedence), as Name (POS, TEAM). Flex slots are filled greedily from leftovers, most restrictive first; Superflex prefers a QB. Every unfillable slot is listed under `shortfalls`. Verified against a real league. 48 tests pass.
 
 ## What's next
 
-1. Finish the remaining planned tools (see "Planned tools"), following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests): `get_roster_depth`, which can reuse `league_settings()` for slot counts.
+1. The four planned waiver tools are done (see "Planned tools").
 2. After those, two more read-only tools the user confirmed on 2026-12-16: league standings, and player details and injury status (look up by name).
 3. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
 4. The finished tools are connected to Claude Desktop on the user's PC over stdio and work with their real league. After a server change, Claude Desktop must be fully quit and reopened to load it.
@@ -63,7 +64,7 @@ Requirements for every step:
 1. get_league_settings: roster slots, IR rules, FAAB rules (done)
 2. get_faab_budget: remaining FAAB budget (done)
 3. get_pending_transactions: unprocessed claims and drops (done)
-4. get_roster_depth: players per position vs starters needed
+4. get_roster_depth: players per position vs starters needed (done)
 
 Why: in a live session Claude gave bad waiver advice because it could not see league rules, the FAAB budget, or unprocessed claims and drops (the roster still listed players already dropped).
 

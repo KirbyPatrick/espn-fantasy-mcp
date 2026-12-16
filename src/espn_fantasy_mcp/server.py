@@ -51,6 +51,15 @@ def create_server(source: EspnSource) -> FastMCP:
         return tools.get_league_settings(source)
 
     @mcp.tool()
+    def get_roster_depth() -> dict:
+        """Get my roster depth this week: for each position, how many starting slots it has,
+        which players are available, which are at risk (QUESTIONABLE or DOUBTFUL), and which
+        are unavailable and why (OUT, IR, suspended, bye, or a pending drop). Also shows how
+        many FLEX and SUPERFLEX slots my leftover players can fill, and lists every shortfall.
+        Use it to find lineup holes and which positions to target on waivers."""
+        return tools.get_roster_depth(source)
+
+    @mcp.tool()
     def get_faab_budget() -> dict:
         """Get FAAB (free agent acquisition budget) money: the league's total budget and
         minimum bid, how much I have spent and have left, what I would have left if all my

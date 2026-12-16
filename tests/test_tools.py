@@ -100,6 +100,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_pending_transactions(source),
         tools.get_faab_budget(source),
         tools.get_league_settings(source),
+        tools.get_roster_depth(source),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -120,6 +121,7 @@ def test_server_registers_every_tool(source):
         "get_pending_transactions",
         "get_faab_budget",
         "get_league_settings",
+        "get_roster_depth",
     }
 
 
@@ -232,3 +234,34 @@ def test_league_settings_scoring(source):
     rules = {rule["abbr"]: rule["points"] for rule in scoring["rules"]}
     assert rules["FGY"] == 0.1, "kicker distance scoring must come through"
     assert rules["REC"] == 1.0
+
+
+def depth_by_position(result: dict) -> dict:
+    return {row["position"]: row for row in result["positions"]}
+
+
+def test_roster_depth_treats_pending_drop_as_gone(source):
+    """Finn Ashcombe is OUT and in my pending claim; the pending drop is the reason shown."""
+    rb = depth_by_position(tools.get_roster_depth(source))["RB"]
+    assert rb["available_count"] == 1
+    assert rb["unavailable"] == [{"player": "Finn Ashcombe (RB, DAL)", "reason": "pending drop"}]
+    assert rb["at_risk"] == [{"player": "Brody Kestrelmore (RB, BUF)", "status": "QUESTIONABLE"}]
+
+
+def test_roster_depth_fills_flex_then_superflex(source):
+    """My spare WR fills FLEX first (fewer eligible positions), leaving SUPERFLEX empty."""
+    result = tools.get_roster_depth(source)
+    flex = {row["slot"]: row for row in result["flex"]}
+    assert flex["FLEX (RB/WR/TE)"]["filled_by"] == {"WR": 1}
+    assert flex["SUPERFLEX (QB/RB/WR/TE)"]["fillable"] == 0
+    assert result["shortfalls"] == ["SUPERFLEX (QB/RB/WR/TE): 0 of 1 slots can be filled"]
+
+
+def test_roster_depth_flags_byes_and_ir(source):
+    """Team Bravo: its WR is on bye and its other WR is in an IR slot."""
+    result = tools.strip_projections(source.roster_depth(team_id=2))
+    wr = depth_by_position(result)["WR"]
+    assert wr["available_count"] == 0
+    assert {u["reason"] for u in wr["unavailable"]} == {"BYE", "IR slot"}
+    assert "WR: 0 available for 1 starting slots" in result["shortfalls"]
+    assert depth_by_position(result)["TE"]["at_risk"][0]["status"] == "DOUBTFUL"
