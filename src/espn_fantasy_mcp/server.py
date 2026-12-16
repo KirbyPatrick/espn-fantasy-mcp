@@ -60,6 +60,14 @@ def create_server(source: EspnSource) -> FastMCP:
         return tools.get_roster_depth(source)
 
     @mcp.tool()
+    def get_league_standings() -> dict:
+        """Get the league standings in playoff-seed order: each team's seed, record, points
+        for and against, point differential, points-for rank, streak, division, waiver
+        priority, whether it holds a playoff spot, and final rank once the season ends. Also
+        gives regular season length, weeks left, playoff teams, and the seeding tiebreaker."""
+        return tools.get_league_standings(source)
+
+    @mcp.tool()
     def get_faab_budget() -> dict:
         """Get FAAB (free agent acquisition budget) money: the league's total budget and
         minimum bid, how much I have spent and have left, what I would have left if all my

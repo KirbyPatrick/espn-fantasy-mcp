@@ -278,6 +278,9 @@
         "moveToIR": 0
       },
       "valuesByStat": {},
+      "currentSimulationResults": {
+        "playoffPct": 0.6
+      },
       "roster": {
         "entries": [
           {
@@ -1441,6 +1444,9 @@
         "moveToIR": 1
       },
       "valuesByStat": {},
+      "currentSimulationResults": {
+        "playoffPct": 0.4
+      },
       "roster": {
         "entries": [
           {
@@ -2544,6 +2550,9 @@
         "moveToIR": 0
       },
       "valuesByStat": {},
+      "currentSimulationResults": {
+        "playoffPct": 0.2
+      },
       "roster": {
         "entries": [
           {
@@ -3617,6 +3626,9 @@
         "moveToIR": 0
       },
       "valuesByStat": {},
+      "currentSimulationResults": {
+        "playoffPct": 0.8
+      },
       "roster": {
         "entries": [
           {

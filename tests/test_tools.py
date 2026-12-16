@@ -101,6 +101,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_faab_budget(source),
         tools.get_league_settings(source),
         tools.get_roster_depth(source),
+        tools.get_league_standings(source),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -122,6 +123,7 @@ def test_server_registers_every_tool(source):
         "get_faab_budget",
         "get_league_settings",
         "get_roster_depth",
+        "get_league_standings",
     }
 
 
@@ -265,3 +267,35 @@ def test_roster_depth_flags_byes_and_ir(source):
     assert {u["reason"] for u in wr["unavailable"]} == {"BYE", "IR slot"}
     assert "WR: 0 available for 1 starting slots" in result["shortfalls"]
     assert depth_by_position(result)["TE"]["at_risk"][0]["status"] == "DOUBTFUL"
+
+
+def test_standings_in_seed_order_with_playoff_line(source):
+    teams = tools.get_league_standings(source)["teams"]
+    assert [t["name"] for t in teams] == ["Team Delta", "Team Alpha", "Team Bravo", "Team Charlie"]
+    assert [t["seed"] for t in teams] == [1, 2, 3, 4]
+    assert [t["in_playoff_position"] for t in teams] == [True, True, False, False]
+    assert [t["is_me"] for t in teams] == [False, True, False, False]
+
+
+def test_standings_team_details(source):
+    me = next(t for t in tools.get_league_standings(source)["teams"] if t["is_me"])
+    assert me["record"] == "2-0-0"
+    assert me["points_for_rank"] == 2
+    assert me["point_differential"] == round(me["points_for"] - me["points_against"], 1)
+    assert me["streak"] == "W2"
+    assert me["division"] == "East"
+    assert me["final_rank"] is None, "ESPN sets final rank only after the playoffs"
+
+
+def test_standings_season_context(source):
+    season = tools.get_league_standings(source)["season"]
+    assert season["regular_season_complete"] is False
+    assert season["weeks_left_including_this_one"] == 12
+    assert season["playoff_teams"] == 2
+    assert season["seeding_tiebreaker"] == "TOTAL_POINTS_SCORED"
+
+
+def test_standings_keep_espn_playoff_odds_out_of_the_tool(source):
+    """ESPN's playoff odds are a projection: stored in the source, never returned."""
+    assert all("projection" in t for t in source.standings()["teams"])
+    assert "projection" not in json.dumps(tools.get_league_standings(source))

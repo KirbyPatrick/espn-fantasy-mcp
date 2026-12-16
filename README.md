@@ -12,13 +12,14 @@ The Model Context Protocol is an open standard that lets an AI assistant call ex
 
 ## Status
 
-Early development. Seven read-only tools work today over stdio (local use with Claude Desktop). The self-hosted HTTP mode is next. See the roadmap below.
+Early development. Eight read-only tools work today over stdio (local use with Claude Desktop). The self-hosted HTTP mode is next. See the roadmap below.
 
 ## Tools
 
 | Tool | What it returns |
 | --- | --- |
 | `get_my_roster` | Your roster, starters first: position, NFL team, lineup slot, injury status, this week's opponent (or BYE), season and average points, ownership, and a flag on players already put up as drops in a pending waiver claim |
+| `get_league_standings` | Standings in playoff-seed order: record, points for and against, point differential, streak, division, waiver priority, and playoff position, plus weeks left and the seeding tiebreaker |
 | `get_pending_transactions` | Your unprocessed waiver claims: bid, date filed, and the players each claim adds and drops |
 | `get_league_settings` | League rules: starting lineup slots (FLEX and Superflex named plainly), bench, roster size, IR slots, FAAB and waiver rules, season format, trade deadline, keepers, and every scoring rule |
 | `get_roster_depth` | For each position this week: starting slots, available players, at-risk players, and unavailable players with the reason (OUT, IR, suspended, bye, or pending drop), plus how many FLEX and Superflex slots can be filled and every shortfall |
