@@ -1,0 +1,111 @@
+{
+  "transactions": [
+    {
+      "id": "00000000-tx00-0000-0000-000000000001",
+      "type": "WAIVER",
+      "status": "PENDING",
+      "isPending": true,
+      "teamId": 1,
+      "memberId": "{00000000-0000-0000-0000-000000000001}",
+      "scoringPeriodId": 2,
+      "bidAmount": 12,
+      "executionType": "PROCESS",
+      "proposedDate": 1789664400000,
+      "items": [
+        {
+          "type": "ADD",
+          "playerId": 4000028,
+          "fromTeamId": 0,
+          "toTeamId": 1,
+          "fromLineupSlotId": -1,
+          "toLineupSlotId": 20,
+          "isKeeper": false,
+          "overallPickNumber": 0
+        },
+        {
+          "type": "DROP",
+          "playerId": 4000006,
+          "fromTeamId": 1,
+          "toTeamId": 0,
+          "fromLineupSlotId": 20,
+          "toLineupSlotId": -1,
+          "isKeeper": false,
+          "overallPickNumber": 0
+        }
+      ]
+    },
+    {
+      "id": "00000000-tx00-0000-0000-000000000002",
+      "type": "WAIVER",
+      "status": "CANCELED",
+      "isPending": false,
+      "teamId": 1,
+      "memberId": "{00000000-0000-0000-0000-000000000001}",
+      "scoringPeriodId": 2,
+      "bidAmount": 5,
+      "executionType": "PROCESS",
+      "proposedDate": 1789664400000,
+      "items": [
+        {
+          "type": "ADD",
+          "playerId": 4000031,
+          "fromTeamId": 0,
+          "toTeamId": 1,
+          "fromLineupSlotId": -1,
+          "toLineupSlotId": 20,
+          "isKeeper": false,
+          "overallPickNumber": 0
+        }
+      ]
+    },
+    {
+      "id": "00000000-tx00-0000-0000-000000000006",
+      "type": "WAIVER",
+      "status": "PENDING",
+      "isPending": true,
+      "teamId": 1,
+      "memberId": "{00000000-0000-0000-0000-000000000001}",
+      "scoringPeriodId": 2,
+      "bidAmount": 2,
+      "executionType": "PROCESS",
+      "proposedDate": 1789664400000,
+      "items": [
+        {
+          "type": "ADD",
+          "playerId": 4000029,
+          "fromTeamId": 0,
+          "toTeamId": 1,
+          "fromLineupSlotId": -1,
+          "toLineupSlotId": 20,
+          "isKeeper": false,
+          "overallPickNumber": 0
+        }
+      ]
+    },
+    {
+      "id": "00000000-tx00-0000-0000-000000000007",
+      "relatedTransactionId": "00000000-tx00-0000-0000-000000000006",
+      "type": "WAIVER",
+      "status": "EXECUTED",
+      "isPending": false,
+      "teamId": 1,
+      "memberId": "{00000000-0000-0000-0000-000000000001}",
+      "scoringPeriodId": 2,
+      "bidAmount": 2,
+      "executionType": "PROCESS",
+      "proposedDate": 1789664400000,
+      "items": [
+        {
+          "type": "ADD",
+          "playerId": 4000029,
+          "fromTeamId": 0,
+          "toTeamId": 1,
+          "fromLineupSlotId": -1,
+          "toLineupSlotId": 20,
+          "isKeeper": false,
+          "overallPickNumber": 0
+        }
+      ]
+    }
+  ]
+}

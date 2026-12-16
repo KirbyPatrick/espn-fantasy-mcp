@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-15 (after the core tools pull request).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_pending_transactions pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -40,15 +40,15 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 3. `tools.py`: tools are plain functions taking the source. `strip_projections()` removes every `projection` key at any depth before anything is returned. A test proves no tool output contains the word "projection".
 4. `server.py`: `create_server(source)` registers the tools with FastMCP and runs over stdio. `main()` in `__init__.py` loads `.env`, validates settings, and starts it; `--version` prints the version.
 5. README: tool table and Claude Desktop setup (stdio, via `uv --directory <repo> run espn-fantasy-mcp`).
+6. `get_pending_transactions` (branch `feat/waiver-tools`): my unprocessed waiver claims with bid, date filed, and the players each adds and drops. `get_my_roster` now marks `pending_drop` on players in those claims, and the server instructions tell Claude to check pending claims before waiver or lineup advice. Verified against a real league. 38 tests pass.
+7. ESPN quirks the source layer handles (see `EspnSource._pending`): ESPN only shows the owner's own pending claims; an unprocessed claim can be listed under two scoring periods, so the source reads this week and last and dedupes by id; and a processed claim stays marked PENDING, with a separate EXECUTED, CANCELED, or FAILED record whose `relatedTransactionId` points back to it, so any claim with such a record is skipped.
 
 ## What's next
 
-1. Finish Phase 1, step 3 with three more read-only tools, following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests):
-   1. League standings
-   2. Player details and injury status (look up by name)
-   3. League settings
-2. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
-3. The user can test the three finished tools with their real league at their PC: fill in `.env` themselves, run `uv run espn-fantasy-mcp --version`, then add the Claude Desktop config from the README. If `uv` is not on PATH, use `python -m uv` in its place.
+1. Finish the remaining planned tools (see "Planned tools"), following the same pattern (source method, tool function with `strip_projections`, registration in `server.py`, tests): `get_faab_budget`, `get_league_settings`, then `get_roster_depth`.
+2. After those, two more read-only tools the user confirmed on 2026-12-16: league standings, and player details and injury status (look up by name).
+3. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
+4. The finished tools are connected to Claude Desktop on the user's PC over stdio and work with their real league. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
 Requirements for every step:
 
@@ -60,14 +60,21 @@ Requirements for every step:
 ## Planned tools (added Dec 15, 2026)
 1. get_league_settings: roster slots, IR rules, FAAB rules
 2. get_faab_budget: remaining FAAB budget
-3. get_pending_transactions: unprocessed claims and drops
+3. get_pending_transactions: unprocessed claims and drops (done)
 4. get_roster_depth: players per position vs starters needed
+
+Why: in a live session Claude gave bad waiver advice because it could not see league rules, the FAAB budget, or unprocessed claims and drops (the roster still listed players already dropped).
+
+Notes from the plan approved on 2026-12-16:
+1. `get_faab_budget`: `settings.acquisition_budget` minus `team.acquisition_budget_spent` gives the remaining budget (matches the ESPN site). Also show what is left after pending bids, since ESPN does not subtract them until waivers process, and list every team's remaining budget.
+2. `get_league_settings`: give slots friendly names (`OP` is Superflex, `RB/WR/TE` is FLEX). ESPN gives only the IR slot count, not which injury statuses qualify; say so.
+3. `get_roster_depth`: count healthy players per position against starting slots, including FLEX and Superflex eligibility, and treat players with `pending_drop` as gone.
 
 ## Test harness
 
 1. `tests/fixtures/build_espn.py` generates every fixture in `tests/fixtures/espn/`. Edit the builder, then run `uv run python tests/fixtures/build_espn.py`. Never hand-edit the JSON; a test fails if the two drift.
 2. The fixture league is fictional: 4 teams, 34 players, season 2026, weeks 1 to 3 with week 3 in progress. Team 1 ("Team Alpha") is "my team", matching `ESPN_TEAM_ID=1` in `.env.example`. Its week 3 opponent is Team Delta.
-3. Built-in cases: injured players (QUESTIONABLE, DOUBTFUL, OUT, INJURY_RESERVE), one player in an IR slot, pro teams 7 and 8 on bye in week 3, and 6 free agents with ownership percentages.
+3. Built-in cases: injured players (QUESTIONABLE, DOUBTFUL, OUT, INJURY_RESERVE), one player in an IR slot, pro teams 7 and 8 on bye in week 3, 6 free agents with ownership percentages, and transactions in weeks 2 and 3: my pending claim (listed in both weeks), a processed claim still marked PENDING with its EXECUTED twin, a canceled claim, an executed pickup, a lineup move, and another team's pending claim.
 4. Fixtures include ESPN projections (`statSourceId` 1), as real responses do, so tests can prove tools drop them.
 5. `tests/conftest.py` patches espn-api's HTTP calls to serve the fixtures. Any unrecognized request fails the test, so tests never reach ESPN. If a new tool makes a request the router does not know, extend `route()` and the builder.
 6. Use the `league` pytest fixture to get a loaded espn-api `League`. Use `fake_espn` to inspect the requests that were made.

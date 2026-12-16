@@ -519,6 +519,98 @@ def build_draft() -> dict:
     return {"draftDetail": {"drafted": True, "inProgress": False, "picks": picks}}
 
 
+def player_index(name: str) -> int:
+    return next(i for i, p in enumerate(PLAYERS) if p[0] == name)
+
+
+def tx_item(kind: str, name: str, from_team: int, to_team: int) -> dict:
+    i = player_index(name)
+    _name, position, pro_team, _injury, _owned, _team, slot = PLAYERS[i]
+    return {
+        "type": kind,
+        "playerId": player_id(i, position, pro_team),
+        "fromTeamId": from_team,
+        "toTeamId": to_team,
+        "fromLineupSlotId": SLOT[slot] if kind == "DROP" and slot else -1,
+        "toLineupSlotId": SLOT["BE"] if kind == "ADD" else -1,
+        "isKeeper": False,
+        "overallPickNumber": 0,
+    }
+
+
+def tx_uuid(tx_id: int) -> str:
+    return f"00000000-tx00-0000-0000-{tx_id:012d}"
+
+
+def transaction(tx_id, week, team, kind, status, bid, items, related=None) -> dict:
+    """One entry in ESPN's mTransactions2 view. Ids are obviously fake.
+
+    related: for a processed claim, the id of the original claim it resolves. ESPN leaves that
+    original marked PENDING, so tools must use this link to tell it is done.
+    """
+    proposed = WEEK_1_KICKOFF + timedelta(weeks=week - 1, days=-3)
+    extra = {"relatedTransactionId": tx_uuid(related)} if related else {}
+    return {
+        "id": tx_uuid(tx_id),
+        **extra,
+        "type": kind,
+        "status": status,
+        "isPending": status == "PENDING",
+        "teamId": team,
+        "memberId": member_id(team),
+        "scoringPeriodId": week,
+        "bidAmount": bid,
+        "executionType": "PROCESS" if kind == "WAIVER" else "EXECUTE",
+        "proposedDate": int(proposed.timestamp() * 1000),
+        "items": items,
+    }
+
+
+# My pending claim: add a free agent RB, drop my injured bench RB. ESPN lists an unprocessed
+# claim under the week it was filed and the current week, so it appears in weeks 2 and 3.
+MY_PENDING_CLAIM = (
+    1,
+    2,
+    1,
+    "WAIVER",
+    "PENDING",
+    12,
+    [tx_item("ADD", "Yael Stormcrest", 0, 1), tx_item("DROP", "Finn Ashcombe", 1, 0)],
+)
+
+
+def build_transactions(week: int) -> dict:
+    """mTransactions2 response for one week: my pending claim plus entries tools must skip."""
+    transactions = []
+    if week == 2:
+        transactions += [
+            transaction(*MY_PENDING_CLAIM),
+            transaction(2, 2, 1, "WAIVER", "CANCELED", 5, [tx_item("ADD", "Bram Holloway", 0, 1)]),
+            # A claim that already processed: ESPN keeps the original as PENDING (id 6) and
+            # adds an EXECUTED record (id 7) that points back to it.
+            transaction(6, 2, 1, "WAIVER", "PENDING", 2, [tx_item("ADD", "Zane Mossgrove", 0, 1)]),
+            transaction(
+                7, 2, 1, "WAIVER", "EXECUTED", 2, [tx_item("ADD", "Zane Mossgrove", 0, 1)], 6
+            ),
+        ]
+    if week == 3:
+        transactions += [
+            transaction(*MY_PENDING_CLAIM),
+            transaction(3, 3, 1, "FREEAGENT", "EXECUTED", 0, [tx_item("ADD", "Dallas D/ST", 0, 1)]),
+            transaction(
+                4,
+                3,
+                2,
+                "WAIVER",
+                "PENDING",
+                3,
+                [tx_item("ADD", "Bram Holloway", 0, 2), tx_item("DROP", "Lane Pemberwick", 2, 0)],
+            ),
+            transaction(5, 3, 1, "ROSTER", "EXECUTED", 0, []),
+        ]
+    return {"transactions": transactions}
+
+
 def build_all() -> dict[str, object]:
     """Every fixture, keyed by file name."""
     fixtures = {
@@ -531,6 +623,7 @@ def build_all() -> dict[str, object]:
     }
     for week in range(1, CURRENT_WEEK + 1):
         fixtures[f"box_scores_week_{week}.json"] = build_box_scores(week)
+        fixtures[f"transactions_week_{week}.json"] = build_transactions(week)
     return fixtures
 
 

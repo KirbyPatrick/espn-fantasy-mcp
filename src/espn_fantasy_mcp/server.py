@@ -16,7 +16,9 @@ from espn_fantasy_mcp.sources.espn import EspnSource
 
 INSTRUCTIONS = (
     "Read-only access to the user's ESPN fantasy football league. ESPN projections are "
-    "deliberately left out: base advice on role, usage, real points, injuries, and matchups."
+    "deliberately left out: base advice on role, usage, real points, injuries, and matchups. "
+    "Before any waiver, free agent, or lineup advice, call get_pending_transactions: players "
+    "the user has already put up as drops still appear on the roster until waivers process."
 )
 
 
@@ -27,8 +29,17 @@ def create_server(source: EspnSource) -> FastMCP:
     def get_my_roster() -> dict:
         """Get my fantasy team's current roster: each player's position, NFL team, lineup slot,
         injury status, this week's opponent (or BYE), season points, average points, and
-        ownership. Starters come first, then bench and IR."""
+        ownership. Starters come first, then bench and IR. pending_drop is true for players
+        I have already put up as drops in a waiver claim that has not processed yet."""
         return tools.get_my_roster(source)
+
+    @mcp.tool()
+    def get_pending_transactions() -> dict:
+        """Get my unprocessed waiver claims: each claim's bid, when it was filed, the players
+        it adds, and the players it drops (name, position, NFL team, injury status). Check
+        this before waiver or lineup advice, because dropped players stay on the ESPN roster
+        until waivers process. Other teams' pending claims are private on ESPN."""
+        return tools.get_pending_transactions(source)
 
     @mcp.tool()
     def get_matchup(week: int | None = None) -> dict:

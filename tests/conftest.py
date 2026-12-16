@@ -69,6 +69,13 @@ def _player_cards(headers: dict | None) -> dict:
     return {"players": [p for p in players if p["id"] in wanted]}
 
 
+def _transactions(params: dict, headers: dict | None) -> dict:
+    """Mimic ESPN's transaction type filter. Status filtering is left to the code under test."""
+    wanted = set(_filters(headers).get("transactions", {}).get("filterType", {}).get("value", []))
+    data = load_fixture(f"transactions_week_{params['scoringPeriodId']}.json")
+    return {"transactions": [t for t in data["transactions"] if not wanted or t["type"] in wanted]}
+
+
 def route(url: str, params: dict | None, headers: dict | None):
     """Map one espn-api request to its saved response."""
     params = params or {}
@@ -90,6 +97,8 @@ def route(url: str, params: dict | None, headers: dict | None):
         return _free_agents(headers)
     if "kona_playercard" in views:
         return _player_cards(headers)
+    if "mTransactions2" in views:
+        return _transactions(params, headers)
     if "mScoreboard" in views:
         return load_fixture(f"box_scores_week_{params['scoringPeriodId']}.json")
     if {"mTeam", "mRoster", "mMatchup", "mMatchupScore"} & set(views):
