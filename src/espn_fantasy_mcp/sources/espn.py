@@ -7,6 +7,9 @@ sources later. Tools must never return that field (see tools.py).
 
 from __future__ import annotations
 
+import json
+from datetime import UTC, datetime
+
 from espn_api.football import League
 
 from espn_fantasy_mcp.config import Settings
@@ -14,9 +17,23 @@ from espn_fantasy_mcp.config import Settings
 POSITIONS = ("QB", "RB", "WR", "TE", "K", "D/ST")
 BENCH_SLOTS = ("BE", "IR")
 
+# Transaction types that can sit unprocessed. Lineup moves ("ROSTER") always execute at once.
+PENDING_TYPES = ("WAIVER", "FREEAGENT")
+PENDING_NOTE = (
+    "Players in 'drops' are still on the ESPN roster until waivers process. Treat them as "
+    "gone when giving advice. ESPN only shows your own pending claims, never other teams'."
+)
+
 
 def _round(value) -> float:
     return round(float(value or 0), 1)
+
+
+def _iso(epoch_ms) -> str | None:
+    """ESPN timestamps are milliseconds since 1970 (like JavaScript's Date.now())."""
+    if not epoch_ms:
+        return None
+    return datetime.fromtimestamp(epoch_ms / 1000, UTC).isoformat(timespec="minutes")
 
 
 class EspnSource:
@@ -87,12 +104,23 @@ class EspnSource:
         return record
 
     def roster(self, team_id: int | None = None) -> dict:
-        team = self._team(team_id or self.settings.team_id)
+        team_id = team_id or self.settings.team_id
+        team = self._team(team_id)
         week = self.current_week
+        # Pending claims are only visible for my own team, so skip the lookup for others.
+        pending_drops = set()
+        if team_id == self.settings.team_id:
+            pending_drops = {
+                item["playerId"]
+                for tx in self._pending(team_id)
+                for item in tx.get("items") or []
+                if item.get("type") == "DROP"
+            }
         players = []
         for p in team.roster:
             row = self.player(p, week)
             row["lineup_slot"] = p.lineupSlot
+            row["pending_drop"] = p.playerId in pending_drops
             players.append(row)
         players.sort(key=lambda r: r["lineup_slot"] in BENCH_SLOTS)  # starters first
         return {"week": week, "team": self.team_summary(team), "players": players}
@@ -143,3 +171,89 @@ class EspnSource:
             reverse=True,
         )
         return {"week": week, "position": position or "ALL", "players": players}
+
+    def _transactions(self, scoring_period: int) -> list[dict]:
+        """Raw ESPN transactions (the mTransactions2 view) for one scoring period."""
+        filters = {"transactions": {"filterType": {"value": list(PENDING_TYPES)}}}
+        data = self.league.espn_request.league_get(
+            params={"view": "mTransactions2", "scoringPeriodId": scoring_period},
+            headers={"x-fantasy-filter": json.dumps(filters)},
+        )
+        return data.get("transactions") or []
+
+    def _pending(self, team_id: int) -> list[dict]:
+        """A team's unprocessed claims, oldest first.
+
+        Two ESPN quirks shape this:
+        1. A claim filed last week that has not processed yet can be listed under both weeks,
+           so this reads the current and previous scoring period and keeps one copy of each.
+        2. When a claim processes, ESPN leaves the original marked PENDING and adds a separate
+           EXECUTED, CANCELED, or FAILED record whose relatedTransactionId points back to it.
+           Any claim with such a record is already resolved, so it is skipped.
+        """
+        period = self.league.scoringPeriodId
+        transactions = [
+            tx
+            for scoring_period in (period, period - 1)
+            if scoring_period >= 1
+            for tx in self._transactions(scoring_period)
+        ]
+        resolved = {
+            tx["relatedTransactionId"] for tx in transactions if tx.get("relatedTransactionId")
+        }
+        found: dict[str, dict] = {}
+        for tx in transactions:
+            if (
+                tx.get("status") == "PENDING"
+                and tx.get("teamId") == team_id
+                and tx["id"] not in resolved
+            ):
+                found.setdefault(tx["id"], tx)
+        return sorted(found.values(), key=lambda tx: tx.get("proposedDate") or 0)
+
+    def _player_briefs(self, player_ids: set[int]) -> dict[int, dict]:
+        """Name, position, NFL team, and injury status for any players, in one request."""
+        if not player_ids:
+            return {}
+        found = self.league.player_info(playerId=sorted(player_ids)) or []
+        if not isinstance(found, list):  # espn-api returns a bare Player when there is one
+            found = [found]
+        return {
+            p.playerId: {
+                "player_id": p.playerId,
+                "name": p.name,
+                "position": p.position,
+                "nfl_team": p.proTeam,
+                "injury_status": p.injuryStatus or "ACTIVE",
+            }
+            for p in found
+        }
+
+    def pending_transactions(self, team_id: int | None = None) -> dict:
+        team_id = team_id or self.settings.team_id
+        pending = self._pending(team_id)
+        ids = {item["playerId"] for tx in pending for item in tx.get("items") or []}
+        briefs = self._player_briefs(ids)
+
+        def brief(player_id: int) -> dict:
+            return briefs.get(player_id, {"player_id": player_id, "name": "Unknown"})
+
+        claims = []
+        for tx in pending:
+            items = tx.get("items") or []
+            claims.append(
+                {
+                    "transaction_id": tx["id"],
+                    "type": tx.get("type"),
+                    "bid": tx.get("bidAmount") or 0,
+                    "filed": _iso(tx.get("proposedDate")),
+                    "adds": [brief(i["playerId"]) for i in items if i.get("type") == "ADD"],
+                    "drops": [brief(i["playerId"]) for i in items if i.get("type") == "DROP"],
+                }
+            )
+        return {
+            "week": self.current_week,
+            "team_id": team_id,
+            "claims": claims,
+            "note": PENDING_NOTE,
+        }

@@ -35,6 +35,11 @@ def get_matchup(source: EspnSource, week: int | None = None) -> dict:
     return strip_projections(source.matchup(week=week))
 
 
+def get_pending_transactions(source: EspnSource) -> dict:
+    """My unprocessed waiver claims: bid, players to add, and players to drop."""
+    return strip_projections(source.pending_transactions())
+
+
 def get_free_agents(source: EspnSource, position: str | None = None, limit: int = 25) -> dict:
     """Available players, most owned first, optionally filtered by position."""
     if position is not None:

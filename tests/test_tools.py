@@ -1,4 +1,4 @@
-"""The three core tools, run against the fictional fixture league."""
+"""The MCP tools, run against the fictional fixture league."""
 
 from __future__ import annotations
 
@@ -97,6 +97,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_matchup(source),
         tools.get_matchup(source, week=1),
         tools.get_free_agents(source),
+        tools.get_pending_transactions(source),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -107,7 +108,57 @@ def test_source_keeps_projections_for_later_scoring(source):
     assert all("projection" in p for p in raw["players"])
 
 
-def test_server_registers_three_tools(source):
+def test_server_registers_every_tool(source):
     server = create_server(source)
     names = {tool.name for tool in asyncio.run(server.list_tools())}
-    assert names == {"get_my_roster", "get_matchup", "get_free_agents"}
+    assert names == {
+        "get_my_roster",
+        "get_matchup",
+        "get_free_agents",
+        "get_pending_transactions",
+    }
+
+
+def test_pending_transactions_shows_my_unprocessed_claim(source):
+    """Only my PENDING claim comes back: not executed, canceled, or other teams' claims."""
+    result = tools.get_pending_transactions(source)
+    assert result["team_id"] == 1
+    assert len(result["claims"]) == 1, "the claim listed in weeks 2 and 3 must appear once"
+    claim = result["claims"][0]
+    assert claim["type"] == "WAIVER"
+    assert claim["bid"] == 12
+    assert claim["filed"].startswith("2026-09-17")
+    assert [p["name"] for p in claim["adds"]] == ["Yael Stormcrest"]
+    assert [p["name"] for p in claim["drops"]] == ["Finn Ashcombe"]
+    assert "drops" in result["note"]
+
+
+def test_pending_transactions_skip_already_processed_claims(source):
+    """ESPN leaves a processed claim marked PENDING; its EXECUTED twin proves it is done."""
+    claims = tools.get_pending_transactions(source)["claims"]
+    added = {p["name"] for claim in claims for p in claim["adds"]}
+    assert "Zane Mossgrove" not in added
+
+
+def test_pending_claim_players_carry_details(source):
+    claim = tools.get_pending_transactions(source)["claims"][0]
+    dropped = claim["drops"][0]
+    assert dropped["position"] == "RB"
+    assert dropped["nfl_team"]
+    assert dropped["injury_status"] == "OUT"
+
+
+def test_pending_transactions_reads_this_week_and_last(source, fake_espn):
+    tools.get_pending_transactions(source)
+    periods = {
+        call["params"]["scoringPeriodId"]
+        for call in fake_espn
+        if call["params"] and call["params"].get("view") == "mTransactions2"
+    }
+    assert periods == {2, 3}
+
+
+def test_roster_flags_pending_drops(source):
+    players = {p["name"]: p for p in tools.get_my_roster(source)["players"]}
+    assert players["Finn Ashcombe"]["pending_drop"] is True
+    assert not any(p["pending_drop"] for name, p in players.items() if name != "Finn Ashcombe")

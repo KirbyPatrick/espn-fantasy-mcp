@@ -15,7 +15,12 @@ def test_main_prints_version(capsys):
 
 
 def test_main_exits_cleanly_without_settings(monkeypatch, tmp_path):
-    monkeypatch.chdir(tmp_path)  # no .env here
+    # load_dotenv searches upward from the package, so it would find a developer's real .env.
+    # Replace it with a no-op so this test behaves the same locally as it does in CI.
+    import dotenv
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *args, **kwargs: False)
+    monkeypatch.chdir(tmp_path)
     for key in ("ESPN_LEAGUE_ID", "ESPN_SEASON", "ESPN_TEAM_ID", "ESPN_S2", "ESPN_SWID"):
         monkeypatch.delenv(key, raising=False)
     with pytest.raises(SystemExit, match="Missing settings"):
