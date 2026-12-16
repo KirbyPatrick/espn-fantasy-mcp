@@ -50,6 +50,11 @@ def get_roster_depth(source: EspnSource) -> dict:
     return strip_projections(source.roster_depth())
 
 
+def get_league_standings(source: EspnSource) -> dict:
+    """Every team's seed, record, points, streak, and playoff position."""
+    return strip_projections(source.standings())
+
+
 def get_faab_budget(source: EspnSource) -> dict:
     """FAAB left for me (also after pending bids) and for every team in the league."""
     return strip_projections(source.faab_budget())

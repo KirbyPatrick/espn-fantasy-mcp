@@ -320,6 +320,8 @@ def build_teams() -> list[dict]:
                     "moveToIR": int(tid == 2),
                 },
                 "valuesByStat": {},
+                # ESPN's simulated playoff odds: a projection that tools must never return.
+                "currentSimulationResults": {"playoffPct": round(1 - seeds[tid] * 0.2, 2)},
                 "roster": {"entries": [roster_entry(i) for i in team_player_indexes(tid)]},
             }
         )

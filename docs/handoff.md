@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_roster_depth pull request).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-16 (after the get_league_standings pull request).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -44,12 +44,13 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 7. ESPN quirks the source layer handles (see `EspnSource._pending`): ESPN only shows the owner's own pending claims; an unprocessed claim can be listed under two scoring periods, so the source reads this week and last and dedupes by id; and a processed claim stays marked PENDING, with a separate EXECUTED, CANCELED, or FAILED record whose `relatedTransactionId` points back to it, so any claim with such a record is skipped.
 8. `get_faab_budget` (merged): league budget and minimum bid, my spent and remaining, what is left if all my pending bids win, and every team's remaining budget (most first). Returns `uses_faab: false` for leagues without FAAB. Verified against a real league. 41 tests pass.
 9. `get_league_settings` (merged): starting slots with friendly names (`OP` is Superflex, `RB/WR/TE` is FLEX), bench, roster size, IR slots (ESPN gives no IR eligibility rules, and the tool says so), FAAB and waiver rules (ESPN's pickup limit of -1 becomes `null`, meaning none), season format, trade deadline, keepers, points per reception, and every nonzero scoring rule. Verified against a real league. 45 tests pass.
-10. `get_roster_depth` (branch `feat/roster-depth`): per position, starting slots and the available, at-risk (QUESTIONABLE, DOUBTFUL), and unavailable players (pending drop, IR slot, OUT, INJURY_RESERVE, SUSPENSION, or bye, in that order of precedence), as Name (POS, TEAM). Flex slots are filled greedily from leftovers, most restrictive first; Superflex prefers a QB. Every unfillable slot is listed under `shortfalls`. Verified against a real league. 48 tests pass.
+10. `get_roster_depth` (merged): per position, starting slots and the available, at-risk (QUESTIONABLE, DOUBTFUL), and unavailable players (pending drop, IR slot, OUT, INJURY_RESERVE, SUSPENSION, or bye, in that order of precedence), as Name (POS, TEAM). Flex slots are filled greedily from leftovers, most restrictive first; Superflex prefers a QB. Every unfillable slot is listed under `shortfalls`. Verified against a real league. 48 tests pass.
+11. `get_league_standings` (branch `feat/league-standings`): teams in playoff-seed order (final rank once ESPN sets it) with record, points for and against, differential, points-for rank, streak, division, waiver priority, and playoff position, plus season context. ESPN's simulated playoff odds are a projection, kept under `projection` and stripped. Verified against a real league. 52 tests pass.
 
 ## What's next
 
 1. The four planned waiver tools are done (see "Planned tools").
-2. After those, two more read-only tools the user confirmed on 2026-12-16: league standings, and player details and injury status (look up by name).
+2. League standings is done. Next: player details and injury status (look up by name), confirmed by the user on 2026-12-16.
 3. Then Phase 1, step 4: the streamable HTTP mode, chosen by a setting, with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint, plus a Docker Compose project for the home server. Never ship HTTP mode without the bearer check.
 4. The finished tools are connected to Claude Desktop on the user's PC over stdio and work with their real league. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
@@ -77,7 +78,7 @@ Notes from the plan approved on 2026-12-16:
 
 1. `tests/fixtures/build_espn.py` generates every fixture in `tests/fixtures/espn/`. Edit the builder, then run `uv run python tests/fixtures/build_espn.py`. Never hand-edit the JSON; a test fails if the two drift.
 2. The fixture league is fictional: 4 teams, 34 players, season 2026, weeks 1 to 3 with week 3 in progress. Team 1 ("Team Alpha") is "my team", matching `ESPN_TEAM_ID=1` in `.env.example`. Its week 3 opponent is Team Delta.
-3. Built-in cases: injured players (QUESTIONABLE, DOUBTFUL, OUT, INJURY_RESERVE), one player in an IR slot, pro teams 7 and 8 on bye in week 3, 6 free agents with ownership percentages, a Superflex slot, kicker distance scoring (0.1 per field goal yard), and transactions in weeks 2 and 3: my pending claim (listed in both weeks), a processed claim still marked PENDING with its EXECUTED twin, a canceled claim, an executed pickup, a lineup move, and another team's pending claim.
+3. Built-in cases: injured players (QUESTIONABLE, DOUBTFUL, OUT, INJURY_RESERVE), one player in an IR slot, pro teams 7 and 8 on bye in week 3, 6 free agents with ownership percentages, ESPN playoff odds on each team (a projection tools must strip), a Superflex slot, kicker distance scoring (0.1 per field goal yard), and transactions in weeks 2 and 3: my pending claim (listed in both weeks), a processed claim still marked PENDING with its EXECUTED twin, a canceled claim, an executed pickup, a lineup move, and another team's pending claim.
 4. Fixtures include ESPN projections (`statSourceId` 1), as real responses do, so tests can prove tools drop them.
 5. `tests/conftest.py` patches espn-api's HTTP calls to serve the fixtures. Any unrecognized request fails the test, so tests never reach ESPN. If a new tool makes a request the router does not know, extend `route()` and the builder.
 6. Use the `league` pytest fixture to get a loaded espn-api `League`. Use `fake_espn` to inspect the requests that were made.

@@ -426,6 +426,48 @@ class EspnSource:
             "note": DEPTH_NOTE,
         }
 
+    def standings(self) -> dict:
+        """Every team in playoff-seed order (final rank once ESPN sets it), with season context."""
+        s = self.league.settings
+        week = self.current_week
+        teams = self.league.standings()
+        by_points = sorted(teams, key=lambda t: t.points_for, reverse=True)
+        points_rank = {t.team_id: rank for rank, t in enumerate(by_points, start=1)}
+        rows = []
+        for t in teams:
+            streak = f"{t.streak_type[:1]}{t.streak_length}" if t.streak_length else None
+            rows.append(
+                {
+                    "seed": t.standing,
+                    "final_rank": t.final_standing or None,
+                    "team_id": t.team_id,
+                    "name": t.team_name,
+                    "is_me": t.team_id == self.settings.team_id,
+                    "record": f"{t.wins}-{t.losses}-{t.ties}",
+                    "points_for": _round(t.points_for),
+                    "points_against": _round(t.points_against),
+                    "point_differential": _round(t.points_for - t.points_against),
+                    "points_for_rank": points_rank[t.team_id],
+                    "streak": streak,
+                    "division": t.division_name or None,
+                    "waiver_priority": t.waiver_rank or None,
+                    "in_playoff_position": 0 < t.standing <= s.playoff_team_count,
+                    # ESPN's simulated playoff odds are a projection: kept, never returned.
+                    "projection": {"playoff_odds_percent": _round(t.playoff_pct)},
+                }
+            )
+        return {
+            "week": week,
+            "season": {
+                "regular_season_weeks": s.reg_season_count,
+                "regular_season_complete": week > s.reg_season_count,
+                "weeks_left_including_this_one": max(s.reg_season_count - week + 1, 0),
+                "playoff_teams": s.playoff_team_count,
+                "seeding_tiebreaker": s.playoff_seed_tie_rule,
+            },
+            "teams": rows,
+        }
+
     def faab_budget(self, team_id: int | None = None) -> dict:
         """Remaining FAAB (free agent acquisition budget) for my team and every rival."""
         team_id = team_id or self.settings.team_id
