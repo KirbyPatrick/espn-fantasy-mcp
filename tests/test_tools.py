@@ -102,6 +102,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_league_settings(source),
         tools.get_roster_depth(source),
         tools.get_league_standings(source),
+        tools.get_player_details(source, "Brody Kestrelmore"),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -124,6 +125,7 @@ def test_server_registers_every_tool(source):
         "get_league_settings",
         "get_roster_depth",
         "get_league_standings",
+        "get_player_details",
     }
 
 
@@ -299,3 +301,55 @@ def test_standings_keep_espn_playoff_odds_out_of_the_tool(source):
     """ESPN's playoff odds are a projection: stored in the source, never returned."""
     assert all("projection" in t for t in source.standings()["teams"])
     assert "projection" not in json.dumps(tools.get_league_standings(source))
+
+
+def test_player_details_core_fields(source):
+    result = tools.get_player_details(source, "Brody Kestrelmore")
+    assert result["found"] is True
+    player = result["player"]
+    assert (player["position"], player["nfl_team"]) == ("RB", "BUF")
+    assert player["injury_status"] == "QUESTIONABLE"
+    assert player["fantasy_team"] == {"team_id": 1, "name": "Team Alpha", "is_me": True}
+    assert "OP" in player["eligible_slots"] and "BE" not in player["eligible_slots"]
+
+
+def test_player_details_game_log_has_volume_stats(source):
+    log = tools.get_player_details(source, "Brody Kestrelmore")["game_log"]
+    assert [g["week"] for g in log] == [1, 2, 3]
+    assert [g["opponent"] for g in log] == ["ATL", "CHI", "CIN"]
+    assert all(g["stats"]["rushingYards"] > 0 for g in log)
+
+
+@pytest.mark.parametrize("query", ["brody kestrelmore", "BRODY KESTRELMORE.", "Kestrel"])
+def test_player_details_matching_ignores_case_punctuation_and_partials(source, query):
+    assert tools.get_player_details(source, query)["player"]["name"] == "Brody Kestrelmore"
+
+
+def test_player_details_lists_matches_when_ambiguous(source):
+    result = tools.get_player_details(source, "ow")
+    assert result["found"] is False
+    assert "Dax Hollowmere" in result["matches"] and len(result["matches"]) > 1
+
+
+def test_player_details_suggests_close_names_for_typos(source):
+    result = tools.get_player_details(source, "Brodie Kestrelmore")
+    assert result["found"] is False
+    assert result["did_you_mean"] == ["Brody Kestrelmore"]
+
+
+def test_player_details_bye_week_and_upcoming(source):
+    """Hollis Brightwater's NFL team is on bye in week 3; the schedule ends at week 4."""
+    result = tools.get_player_details(source, "Hollis Brightwater")
+    assert result["player"]["bye_week"] == 3
+    assert result["game_log"][-1] == {"week": 3, "opponent": "BYE", "points": 0.0, "stats": {}}
+    assert [(g["week"], g["opponent"]) for g in result["upcoming"]] == [(4, "DET")]
+    assert result["upcoming"][0]["kickoff"][-6] in "+-", "kickoff carries a time zone offset"
+
+
+def test_player_details_free_agent_has_no_fantasy_team(source):
+    assert tools.get_player_details(source, "Yael Stormcrest")["player"]["fantasy_team"] is None
+
+
+def test_player_details_requires_a_name(source):
+    with pytest.raises(ValueError):
+        tools.get_player_details(source, "  ")

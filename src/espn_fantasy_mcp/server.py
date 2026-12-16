@@ -68,6 +68,16 @@ def create_server(source: EspnSource) -> FastMCP:
         return tools.get_league_standings(source)
 
     @mcp.tool()
+    def get_player_details(name: str) -> dict:
+        """Look up any NFL player by name (case and punctuation do not matter; partial names
+        work). Returns position, NFL team, injury status, which fantasy team owns them (if
+        any), ownership across ESPN, season and average points, bye week, a week-by-week game
+        log with opponent, fantasy points, and raw stats such as targets, receptions, carries,
+        and yards, plus the next three weeks of opponents. If several players match, returns
+        their names so you can ask again with the full name."""
+        return tools.get_player_details(source, name=name)
+
+    @mcp.tool()
     def get_faab_budget() -> dict:
         """Get FAAB (free agent acquisition budget) money: the league's total budget and
         minimum bid, how much I have spent and have left, what I would have left if all my

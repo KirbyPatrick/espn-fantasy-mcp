@@ -55,6 +55,13 @@ def get_league_standings(source: EspnSource) -> dict:
     return strip_projections(source.standings())
 
 
+def get_player_details(source: EspnSource, name: str) -> dict:
+    """One player's status, ownership, fantasy team, weekly game log, and upcoming games."""
+    if not name or not name.strip():
+        raise ValueError("name is required")
+    return strip_projections(source.player_details(name.strip()))
+
+
 def get_faab_budget(source: EspnSource) -> dict:
     """FAAB left for me (also after pending bids) and for every team in the league."""
     return strip_projections(source.faab_budget())
