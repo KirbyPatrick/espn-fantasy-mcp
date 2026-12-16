@@ -383,11 +383,13 @@ def build_settings() -> dict:
                 {"statId": 43, "points": 6.0},
                 {"statId": 53, "points": 1.0},
                 {"statId": 72, "points": -2.0},
+                {"statId": 85, "points": -1.0},
+                {"statId": 214, "points": 0.1},
             ],
         },
         "rosterSettings": {
             "lineupSlotCounts": {
-                str(slot): {0: 1, 2: 1, 4: 1, 6: 1, 16: 1, 20: 1, 21: 1, 23: 1}.get(slot, 0)
+                str(slot): {0: 1, 2: 1, 4: 1, 6: 1, 7: 1, 16: 1, 20: 1, 21: 1, 23: 1}.get(slot, 0)
                 for slot in range(26)
             }
         },
