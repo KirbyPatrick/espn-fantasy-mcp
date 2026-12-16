@@ -98,6 +98,7 @@ def test_no_tool_ever_returns_projections(source):
         tools.get_matchup(source, week=1),
         tools.get_free_agents(source),
         tools.get_pending_transactions(source),
+        tools.get_faab_budget(source),
     ]
     for output in outputs:
         assert "projection" not in json.dumps(output).lower()
@@ -116,6 +117,7 @@ def test_server_registers_every_tool(source):
         "get_matchup",
         "get_free_agents",
         "get_pending_transactions",
+        "get_faab_budget",
     }
 
 
@@ -162,3 +164,26 @@ def test_roster_flags_pending_drops(source):
     players = {p["name"]: p for p in tools.get_my_roster(source)["players"]}
     assert players["Finn Ashcombe"]["pending_drop"] is True
     assert not any(p["pending_drop"] for name, p in players.items() if name != "Finn Ashcombe")
+
+
+def test_faab_budget_for_me(source):
+    """Fixture: $100 budget, Team Alpha spent $4, and has a pending $12 bid."""
+    result = tools.get_faab_budget(source)
+    assert result["uses_faab"] is True
+    assert result["budget"] == 100
+    me = result["me"]
+    assert me["name"] == "Team Alpha"
+    assert (me["spent"], me["remaining"]) == (4, 96)
+    assert me["pending_bids"] == 12, "only my one unprocessed claim counts"
+    assert me["remaining_if_pending_bids_win"] == 84
+
+
+def test_faab_budget_lists_every_team_most_first(source):
+    teams = tools.get_faab_budget(source)["teams"]
+    assert [t["remaining"] for t in teams] == [96, 92, 88, 84]
+    assert [t["is_me"] for t in teams] == [True, False, False, False]
+
+
+def test_faab_budget_when_league_has_no_faab(source, monkeypatch):
+    monkeypatch.setattr(source.league.settings, "faab", False)
+    assert tools.get_faab_budget(source)["uses_faab"] is False

@@ -257,3 +257,40 @@ class EspnSource:
             "claims": claims,
             "note": PENDING_NOTE,
         }
+
+    def faab_budget(self, team_id: int | None = None) -> dict:
+        """Remaining FAAB (free agent acquisition budget) for my team and every rival."""
+        team_id = team_id or self.settings.team_id
+        settings = self.league.settings
+        if not settings.faab:
+            return {"uses_faab": False, "note": "This league does not use a FAAB budget."}
+        budget = settings.acquisition_budget
+        teams = sorted(
+            (
+                {
+                    "team_id": t.team_id,
+                    "name": t.team_name,
+                    "spent": t.acquisition_budget_spent,
+                    "remaining": budget - t.acquisition_budget_spent,
+                    "is_me": t.team_id == team_id,
+                }
+                for t in self.league.teams
+            ),
+            key=lambda row: row["remaining"],
+            reverse=True,
+        )
+        me = next(row for row in teams if row["is_me"])
+        # ESPN only subtracts a bid once waivers process, so show what is left if every
+        # pending bid wins. Only my own pending bids are visible.
+        pending_bids = sum(tx.get("bidAmount") or 0 for tx in self._pending(team_id))
+        return {
+            "uses_faab": True,
+            "budget": budget,
+            "minimum_bid": settings.minimum_bid,
+            "me": {
+                **me,
+                "pending_bids": pending_bids,
+                "remaining_if_pending_bids_win": me["remaining"] - pending_bids,
+            },
+            "teams": teams,
+        }
