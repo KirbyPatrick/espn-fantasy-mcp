@@ -45,6 +45,11 @@ def get_league_settings(source: EspnSource) -> dict:
     return strip_projections(source.league_settings())
 
 
+def get_roster_depth(source: EspnSource) -> dict:
+    """Available players per position this week against the starting slots to fill."""
+    return strip_projections(source.roster_depth())
+
+
 def get_faab_budget(source: EspnSource) -> dict:
     """FAAB left for me (also after pending bids) and for every team in the league."""
     return strip_projections(source.faab_budget())
