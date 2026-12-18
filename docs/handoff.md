@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 4, part 1 done: HTTP mode).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 4 done: HTTP mode and Docker).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -10,7 +10,7 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 2. The owner is an AI solutions architect, comfortable in JavaScript and newer to Python. Briefly explain new Python or MCP concepts as you go, comparing to JavaScript where it helps. Learning is part of the goal.
 3. Phase 1, step 2 (uv, README, MIT license, .gitignore, .env.example, pytest, ruff, GitHub Actions CI) is done. Build on it; do not redo it.
 4. Phase 1, step 3 is complete: nine read-only tools are merged to main (PRs #1 to #8), 62 tests pass, and the server runs over stdio in Claude Desktop on the user's PC against their real league.
-5. Phase 1, step 4, part 1 is done: streamable HTTP mode with bearer auth, allowed hosts, and `/health` (see below). Docker packaging is next.
+5. Phase 1, step 4, part 1 is done: streamable HTTP mode with bearer auth, allowed hosts, and `/health` (see below). Part 2 (Docker) is done too; see below.
 
 ## Rules
 
@@ -57,9 +57,18 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 5. DNS rebinding finding: FastMCP enables Host header checks only when bound to localhost and disables them on `0.0.0.0` (see `FastMCP.__init__` in the SDK). So `transport_security()` always passes an explicit list: localhost plus `MCP_ALLOWED_HOSTS`, each on any port unless a port is given. Requests by LAN IP or hostname get a 421 unless listed, and foreign browser origins get a 403. In Docker, set `MCP_ALLOWED_HOSTS` to the home server's hostname and LAN IP.
 6. Verified live on localhost: `/health` 200, no token 401, token 200, and the log contains neither the token nor the Authorization header (uvicorn's access log prints only method, path, and status). 96 tests pass.
 
+## Built in Phase 1, step 4, part 2 (Docker)
+
+1. `Dockerfile`: `python:3.11-slim` plus uv pinned to the project's version, dependencies installed from `uv.lock` with `--frozen --no-dev` in their own layer, a non-root user (uid 10001), and a `HEALTHCHECK` that calls `/health` with Python's standard library (no curl in the image).
+2. `.dockerignore` keeps `.env`, `CLAUDE.md`, `.git`, tests, and docs out of the build context. `tests/test_docker.py` guards this.
+3. `compose.yaml`: its own project and network, `env_file: .env`, and `environment:` overrides for transport, host (`0.0.0.0`), and port (8420) so a desktop `.env` set up for stdio still runs over HTTP. Hardened with `read_only`, a `/tmp` tmpfs, `no-new-privileges`, and `cap_drop: ALL`. No volume yet; SQLite arrives in Phase 3.
+4. CI has a second job that builds the image. It does not start the container, because startup loads the league from ESPN and CI has no cookies.
+5. Deployed on the home server in its own folder next to the other Compose projects, with the server's `.env` copied from the desktop over scp, `chmod 600`, and a server-only bearer token and `MCP_ALLOWED_HOSTS` added there (never in the repo). Update with `git pull` then `docker compose up -d --build`.
+6. Verified on the home server: container healthy and non-root, `/health` 200 by IP and hostname, 401 without a token, `initialize` 200 by IP and hostname with the token, 421 for an unlisted Host header, all 9 tools listed, a real `get_league_settings` call returned data, and the logs contain neither the token nor the Authorization header. 99 tests pass.
+
 ## What's next
 
-1. Phase 1, step 4, part 2 (separate pull request): a Dockerfile and its own Docker Compose project for the home server, deployed over SSH, on a port the home server does not already use. Never touch the existing media stack. Add an Uptime Kuma monitor for `/health`.
+1. The user adds an Uptime Kuma monitor for `/health` in the Kuma web page (Kuma has no simple API for this).
 2. Phase 1, step 5: point Claude Desktop and Claude Code at the home server instead of the local stdio copy.
 3. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
 4. After a server change, Claude Desktop must be fully quit and reopened to load it.
