@@ -73,12 +73,28 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 3. On the owner's desktop: Claude Desktop's `espn-fantasy` entry now runs the bridge (the config backup is kept beside it), and Claude Code has a user-scope HTTP entry. Each keeps the token in its own config outside the repo. An Uptime Kuma monitor on `/health` is set up and green. Verified: a live bridge session listed 9 tools and returned standings from the home server, `claude mcp list` shows it connected, and the token appears nowhere in the repo folder or git history.
 4. Note: the Claude Desktop entry runs the bridge from the local repo checkout, so that checkout must be on a branch that has `bridge.py` (main, once merged).
 
+## Phase 2 data sources (decided 2026-12-18)
+
+The server combines ESPN with these sources. Each lives in its own module under `src/espn_fantasy_mcp/sources/`, returns plain dicts, and gets offline fixtures and tests like the ESPN source. Keys go in `.env` only.
+
+1. nflverse via `nflreadpy` (free, no key): player stats, snap counts, Next Gen Stats, rosters, depth charts. The core role and volume data. Build this first.
+2. Sleeper API (free, no key, read-only): trending adds and drops, injury status, depth chart order. Powers ownership-spike, depth-chart, and handcuff alerts.
+3. The Odds API (free tier, 500 credits a month, key in `.env`): spreads and totals, turned into implied team totals for start/sit. Watch the credit cost per call (markets times regions).
+4. Open-Meteo (free, no key): game-day weather.
+5. FantasyPros API (Premium, $8.99 a month billed annually, personal use): expert consensus rankings, projections, news, injuries. Build against the free tier (sample data, non-production) first; the user pays only once the integration works.
+
+Rules for Phase 2:
+1. Match players across sources by stable IDs (nflverse publishes a player ID crosswalk), never by name alone.
+2. Projections and rankings from any source are stored for accuracy scoring. Whether Claude sees expert consensus (FantasyPros) is a decision to confirm with the user; ESPN projections stay hidden.
+3. Plan for per-source accuracy weights, scored weekly against actual points, stored in SQLite later.
+4. Skipped on purpose: the community StatHead MCP (overlaps these sources and is third-party code) and ESPN's public NFL endpoints (redundant with Sleeper plus the ESPN league connection).
+
 ## What's next
 
 1. Phase 1, step 5 wrap-up: test with real questions in Claude Desktop and Claude Code.
 2. Bridge follow-up: reconnect automatically when the server restarts. Today the bridge opens one session at startup, so after a `docker compose up -d --build` on the home server, Claude Desktop must be fully quit and reopened. Retry with backoff and open a fresh session when a call fails because the server's session is gone.
 3. Bridge follow-up: replace the import of `create_mcp_http_client` from `mcp.shared._httpx_utils`. The leading underscore marks it private to the SDK, so it can change without notice. Build the `httpx.AsyncClient` in the bridge instead, with the same timeouts (30 seconds, 300 for reads).
-4. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
+4. Then Phase 2: add the data sources listed in "Phase 2 data sources", nflverse first, each weighted over time by accuracy.
 5. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
 Requirements for every step:
