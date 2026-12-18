@@ -12,7 +12,7 @@ The Model Context Protocol is an open standard that lets an AI assistant call ex
 
 ## Status
 
-Early development. Nine read-only tools work today, over stdio (local use with Claude Desktop) or streamable HTTP with bearer auth (self-hosting). Docker packaging is next. See the roadmap below.
+Early development. Nine read-only tools work today, over stdio (local use with Claude Desktop) or streamable HTTP with bearer auth, self-hosted with Docker Compose. See the roadmap below.
 
 ## Tools
 
@@ -37,7 +37,7 @@ ESPN projections are deliberately left out of every tool. The server keeps them 
 3. [espn-api](https://github.com/cwendt94/espn-api) for league data (public and private leagues)
 4. pandas and numpy for analysis
 5. pytest with saved ESPN responses as fixtures, so tests run offline
-6. Docker Compose for self-hosting
+6. Docker Compose for self-hosting, with a hardened non-root container
 
 ## Quick start
 
@@ -103,6 +103,26 @@ How requests are protected, outside in:
 1. Bearer auth: every request except `/health` needs `Authorization: Bearer <token>`, or it gets a 401. The token is compared in constant time and is never logged; a log filter redacts it as a backstop.
 2. DNS rebinding protection: the `Host` header must be localhost or in `MCP_ALLOWED_HOSTS`, or the request gets a 421. The MCP SDK only turns this on by itself when bound to localhost, so this server always turns it on, including on `0.0.0.0`.
 3. Browser requests from any other origin get a 403.
+
+## Run with Docker
+
+The repo includes a `Dockerfile` and a `compose.yaml` that run HTTP mode in its own Compose project on any Docker host.
+
+1. Clone the repo on the host and create `.env` there as in Quick start (`chmod 600 .env` so only you can read it).
+2. In that `.env`, set `MCP_BEARER_TOKEN` and set `MCP_ALLOWED_HOSTS` to the hostname and IP clients will use, such as `homeserver,192.0.2.10`. Compose sets the transport, host, and port itself.
+3. Start it:
+
+```
+docker compose up -d --build
+```
+
+4. Check it from another machine:
+
+```
+curl http://homeserver:8420/health
+```
+
+To update later, run `git pull` and the same `docker compose up -d --build`. The container runs as a non-root user with a read-only filesystem and no Linux capabilities, `.env` is passed in at start and never copied into the image, and Docker marks the container unhealthy if `/health` stops answering. Point an uptime monitor such as Uptime Kuma at `/health`.
 
 ## Development
 

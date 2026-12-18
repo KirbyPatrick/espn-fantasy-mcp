@@ -1,0 +1,31 @@
+# Docker Compose project for self-hosting the MCP server.
+#
+# Start or update it from the repo folder:  docker compose up -d --build
+# It gets its own network and shares nothing with other Compose projects on the host.
+
+name: espn-fantasy-mcp
+
+services:
+  espn-fantasy-mcp:
+    build: .
+    image: espn-fantasy-mcp:latest
+    container_name: espn-fantasy-mcp
+    restart: unless-stopped
+    # League settings, cookies, MCP_BEARER_TOKEN, and MCP_ALLOWED_HOSTS. Never committed.
+    env_file: .env
+    # These win over .env, so a desktop .env (set up for stdio) still runs over HTTP here.
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8420"
+    ports:
+      - "8420:8420"
+    # Hardening: nothing in the container can be modified, gain privileges, or use Linux
+    # capabilities it does not need. /tmp is the only writable place, and it lives in memory.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

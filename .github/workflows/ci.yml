@@ -24,3 +24,13 @@ jobs:
 
       - name: Test
         run: uv run pytest
+
+  docker-build:
+    # Proves the image builds. The container is not started here: startup loads the league from
+    # ESPN, and CI has no cookies.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --tag espn-fantasy-mcp:ci .
