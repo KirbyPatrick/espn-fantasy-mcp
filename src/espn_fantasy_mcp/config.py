@@ -1,7 +1,10 @@
-"""Load league settings from environment variables (usually a .env file).
+"""Load settings from environment variables (usually a .env file).
 
 A frozen dataclass is Python's version of an immutable plain object: once built, its fields
 cannot be reassigned, so settings cannot drift while the server runs.
+
+There are two groups. League settings are always needed. HTTP settings are only needed when the
+server runs over HTTP, so stdio users never have to set a bearer token.
 """
 
 from __future__ import annotations
@@ -24,8 +27,23 @@ class Settings:
     swid: str
 
 
+@dataclass(frozen=True)
+class HttpSettings:
+    host: str
+    port: int
+    bearer_token: str
+    allowed_hosts: tuple[str, ...]
+
+
 REQUIRED = ("ESPN_LEAGUE_ID", "ESPN_SEASON", "ESPN_TEAM_ID", "ESPN_S2", "ESPN_SWID")
 INTEGER_KEYS = ("ESPN_LEAGUE_ID", "ESPN_SEASON", "ESPN_TEAM_ID")
+
+TRANSPORTS = ("stdio", "http")
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 8420
+MIN_TOKEN_LENGTH = 32
+PLACEHOLDER_TOKEN = "change-me"
+TOKEN_HINT = 'Generate one with: python -c "import secrets; print(secrets.token_urlsafe(32))"'
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
@@ -50,4 +68,47 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         team_id=numbers["ESPN_TEAM_ID"],
         espn_s2=env["ESPN_S2"].strip(),
         swid=env["ESPN_SWID"].strip(),
+    )
+
+
+def resolve_transport(flag: str | None, env: Mapping[str, str] | None = None) -> str:
+    """Pick the transport: the --transport flag wins, then MCP_TRANSPORT, then stdio."""
+    env = os.environ if env is None else env
+    choice = (flag or env.get("MCP_TRANSPORT", "") or "stdio").strip().lower()
+    if choice not in TRANSPORTS:
+        raise ConfigError(f"Transport must be one of {', '.join(TRANSPORTS)}, got {choice!r}")
+    return choice
+
+
+def load_http_settings(env: Mapping[str, str] | None = None) -> HttpSettings:
+    """Build HttpSettings from env. Refuses to start HTTP mode without a strong bearer token.
+
+    Error messages never include the token itself, only what is wrong with it.
+    """
+    env = os.environ if env is None else env
+
+    token = env.get("MCP_BEARER_TOKEN", "").strip()
+    if not token or token == PLACEHOLDER_TOKEN:
+        raise ConfigError(f"HTTP mode needs MCP_BEARER_TOKEN set in .env. {TOKEN_HINT}")
+    if len(token) < MIN_TOKEN_LENGTH:
+        raise ConfigError(
+            f"MCP_BEARER_TOKEN must be at least {MIN_TOKEN_LENGTH} characters. {TOKEN_HINT}"
+        )
+
+    raw_port = env.get("MCP_PORT", "").strip() or str(DEFAULT_PORT)
+    try:
+        port = int(raw_port)
+    except ValueError:
+        raise ConfigError(f"MCP_PORT must be a whole number, got {raw_port!r}") from None
+    if not 1 <= port <= 65535:
+        raise ConfigError(f"MCP_PORT must be between 1 and 65535, got {port}")
+
+    allowed = tuple(
+        name.strip() for name in env.get("MCP_ALLOWED_HOSTS", "").split(",") if name.strip()
+    )
+    return HttpSettings(
+        host=env.get("MCP_HOST", "").strip() or DEFAULT_HOST,
+        port=port,
+        bearer_token=token,
+        allowed_hosts=allowed,
     )

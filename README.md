@@ -12,7 +12,7 @@ The Model Context Protocol is an open standard that lets an AI assistant call ex
 
 ## Status
 
-Early development. Nine read-only tools work today over stdio (local use with Claude Desktop). The self-hosted HTTP mode is next. See the roadmap below.
+Early development. Nine read-only tools work today, over stdio (local use with Claude Desktop) or streamable HTTP with bearer auth (self-hosting). Docker packaging is next. See the roadmap below.
 
 ## Tools
 
@@ -33,7 +33,7 @@ ESPN projections are deliberately left out of every tool. The server keeps them 
 ## Tech stack
 
 1. Python 3.11+, managed with [uv](https://docs.astral.sh/uv/)
-2. [FastMCP](https://github.com/modelcontextprotocol/python-sdk) from the official MCP Python SDK: stdio for local use, streamable HTTP for self-hosting (in progress)
+2. [FastMCP](https://github.com/modelcontextprotocol/python-sdk) from the official MCP Python SDK: stdio for local use, streamable HTTP for self-hosting
 3. [espn-api](https://github.com/cwendt94/espn-api) for league data (public and private leagues)
 4. pandas and numpy for analysis
 5. pytest with saved ESPN responses as fixtures, so tests run offline
@@ -73,6 +73,37 @@ Add this to Claude Desktop's config file (Settings, Developer, Edit Config), rep
 
 On Windows, write the path with double backslashes, like `C:\\Users\\you\\code\\espn-fantasy-mcp`. Then ask Claude something like "Show me my fantasy roster" or "Who's on my opponent's team this week?"
 
+## HTTP mode (self-hosting)
+
+Run the server over streamable HTTP so any MCP client on your network can reach it. Set these in `.env` first:
+
+1. `MCP_BEARER_TOKEN`: required. At least 32 characters; the server refuses to start with the placeholder or a short token. Generate one with the command below.
+2. `MCP_HOST`: address to listen on. Defaults to `127.0.0.1` (this machine only). Use `0.0.0.0` to listen on your network, as in Docker.
+3. `MCP_PORT`: defaults to `8420`.
+4. `MCP_ALLOWED_HOSTS`: comma-separated hostnames or IPs that clients use to reach the server, such as `homeserver,192.0.2.10`. Localhost is always allowed. A name without a port matches any port.
+
+```
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Start it:
+
+```
+uv run espn-fantasy-mcp --transport http
+```
+
+Setting `MCP_TRANSPORT=http` in `.env` does the same. The MCP endpoint is `/mcp`, and `/health` answers without a token for uptime monitors. Quick check:
+
+```
+curl http://127.0.0.1:8420/health
+```
+
+How requests are protected, outside in:
+
+1. Bearer auth: every request except `/health` needs `Authorization: Bearer <token>`, or it gets a 401. The token is compared in constant time and is never logged; a log filter redacts it as a backstop.
+2. DNS rebinding protection: the `Host` header must be localhost or in `MCP_ALLOWED_HOSTS`, or the request gets a 421. The MCP SDK only turns this on by itself when bound to localhost, so this server always turns it on, including on `0.0.0.0`.
+3. Browser requests from any other origin get a 403.
+
 ## Development
 
 ```
@@ -92,7 +123,7 @@ uv run pytest
 ## Security
 
 1. Secrets live only in `.env`, which is never committed.
-2. In self-hosted HTTP mode, the MCP server will require a bearer token on every request.
+2. In HTTP mode, every request except `/health` needs a bearer token, the token never appears in logs, and only allowed hostnames are accepted. See HTTP mode above.
 3. Tests run against a fictional league and never call ESPN.
 
 ## License
