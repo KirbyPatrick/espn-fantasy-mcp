@@ -3,13 +3,15 @@
 FastMCP turns each decorated function into an MCP tool. Its docstring becomes the description
 Claude reads to decide when to call it, and its type hints become the input schema.
 
-For now the server runs over stdio, which is how Claude Desktop launches local servers. The
-streamable HTTP mode for the home server (with bearer auth and /health) arrives in the next step.
+The same server runs over stdio (how Claude Desktop launches local servers) or over streamable
+HTTP for the home server. See http_app.py for the HTTP layers: bearer auth, /health, and the
+allowed hosts list.
 """
 
 from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 from espn_fantasy_mcp import tools
 from espn_fantasy_mcp.sources.espn import EspnSource
@@ -22,8 +24,10 @@ INSTRUCTIONS = (
 )
 
 
-def create_server(source: EspnSource) -> FastMCP:
-    mcp = FastMCP("espn-fantasy", instructions=INSTRUCTIONS)
+def create_server(
+    source: EspnSource, transport_security: TransportSecuritySettings | None = None
+) -> FastMCP:
+    mcp = FastMCP("espn-fantasy", instructions=INSTRUCTIONS, transport_security=transport_security)
 
     @mcp.tool()
     def get_my_roster() -> dict:

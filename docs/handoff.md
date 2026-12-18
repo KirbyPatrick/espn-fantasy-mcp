@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 3 complete; notes tidied).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 4, part 1 done: HTTP mode).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -10,6 +10,7 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 2. The owner is an AI solutions architect, comfortable in JavaScript and newer to Python. Briefly explain new Python or MCP concepts as you go, comparing to JavaScript where it helps. Learning is part of the goal.
 3. Phase 1, step 2 (uv, README, MIT license, .gitignore, .env.example, pytest, ruff, GitHub Actions CI) is done. Build on it; do not redo it.
 4. Phase 1, step 3 is complete: nine read-only tools are merged to main (PRs #1 to #8), 62 tests pass, and the server runs over stdio in Claude Desktop on the user's PC against their real league.
+5. Phase 1, step 4, part 1 is done: streamable HTTP mode with bearer auth, allowed hosts, and `/health` (see below). Docker packaging is next.
 
 ## Rules
 
@@ -47,13 +48,21 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 11. `get_league_standings`: teams in playoff-seed order (final rank once ESPN sets it) with record, points for and against, differential, points-for rank, streak, division, waiver priority, and playoff position, plus season context. ESPN's simulated playoff odds are a projection, kept under `projection` and stripped. Verified against a real league. 52 tests pass.
 12. `get_player_details(name)`: name lookup ignores case and punctuation, accepts partial names, returns all matches when ambiguous (espn-api's own name map keeps only one player per name, so the source builds its own), and suggests close names for typos. Returns injury status, fantasy team, ownership, bye week, a weekly game log with raw stats (targets, receptions, carries, yards) and the next three opponents with kickoff times including a time zone offset. Projections are stripped. Known ESPN quirk: unscheduled late-season games carry placeholder kickoff times, so do not trust kickoff times for weeks the NFL has not finalized (matters for future weather alerts). Verified against a real league. 62 tests pass.
 
+## Built in Phase 1, step 4, part 1 (HTTP mode)
+
+1. Transport is picked by `--transport stdio|http`, then `MCP_TRANSPORT`, then stdio. `config.resolve_transport` and `config.load_http_settings` hold the rules; HTTP settings are checked before ESPN is touched, so a bad token fails fast.
+2. HTTP settings: `MCP_BEARER_TOKEN` (required, at least 32 characters, not the `change-me` placeholder), `MCP_HOST` (default `127.0.0.1`), `MCP_PORT` (default 8420; the port the server listens on inside Docker can stay 8420), `MCP_ALLOWED_HOSTS` (comma-separated).
+3. `auth.py`: `BearerAuthMiddleware` wraps the whole ASGI app. Every path except `/health` needs `Authorization: Bearer <token>`, compared with `secrets.compare_digest`. A 401 returns `{"error": "unauthorized"}` and never echoes input. Nothing in it logs. `install_log_redaction` adds a filter to every log handler (after uvicorn sets up logging) that replaces the token with `[REDACTED]` as a backstop.
+4. `http_app.py`: builds the app (auth, then the SDK's DNS rebinding check, then `/mcp`), adds `/health` (`{"status": "ok", "version": ...}`, never calls ESPN), and runs uvicorn.
+5. DNS rebinding finding: FastMCP enables Host header checks only when bound to localhost and disables them on `0.0.0.0` (see `FastMCP.__init__` in the SDK). So `transport_security()` always passes an explicit list: localhost plus `MCP_ALLOWED_HOSTS`, each on any port unless a port is given. Requests by LAN IP or hostname get a 421 unless listed, and foreign browser origins get a 403. In Docker, set `MCP_ALLOWED_HOSTS` to the home server's hostname and LAN IP.
+6. Verified live on localhost: `/health` 200, no token 401, token 200, and the log contains neither the token nor the Authorization header (uvicorn's access log prints only method, path, and status). 96 tests pass.
+
 ## What's next
 
-1. Phase 1, step 4, part 1: the streamable HTTP mode, chosen by a setting (stdio stays the default for local use), with bearer auth on every request (`MCP_BEARER_TOKEN` in `.env`) and a `/health` endpoint that needs no token. Never ship HTTP mode without the bearer check.
-2. Phase 1, step 4, part 2 (separate pull request): a Dockerfile and its own Docker Compose project for the home server, deployed over SSH, on a port the home server does not already use. Never touch the existing media stack. Add an Uptime Kuma monitor for `/health`.
-3. Phase 1, step 5: point Claude Desktop and Claude Code at the home server instead of the local stdio copy.
-4. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
-5. After a server change, Claude Desktop must be fully quit and reopened to load it.
+1. Phase 1, step 4, part 2 (separate pull request): a Dockerfile and its own Docker Compose project for the home server, deployed over SSH, on a port the home server does not already use. Never touch the existing media stack. Add an Uptime Kuma monitor for `/health`.
+2. Phase 1, step 5: point Claude Desktop and Claude Code at the home server instead of the local stdio copy.
+3. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
+4. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
 Requirements for every step:
 
