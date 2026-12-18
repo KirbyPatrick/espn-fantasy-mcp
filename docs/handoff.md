@@ -70,17 +70,16 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 
 1. `bridge.py` and `--transport bridge`: Claude Desktop only launches stdio servers, so the bridge is a local stdio server that relays to the HTTP server with the bearer token. It is built only on the official MCP SDK (chosen over `mcp-remote`, which needs Node 20+, and over third-party Python proxies, so no outside code handles the token). Tools, descriptions, and server instructions all come from the remote server. Settings: `MCP_SERVER_URL` and `MCP_BEARER_TOKEN`, from the client's environment; it needs no ESPN settings. Startup failures go to stderr with a plain reason (401: token, 421: allowed hosts) and the token redacted.
 2. `tests/test_bridge.py` runs a client, the bridge, and the real HTTP app all in memory (httpx `ASGITransport`), including the 401 and 421 failures. 109 tests pass.
-3. On the owner's desktop: Claude Desktop's `espn-fantasy` entry now runs the bridge (the config backup is kept beside it), and Claude Code has a user-scope HTTP entry. Each keeps the token in its own config outside the repo. Verified: a live bridge session listed 9 tools and returned standings from the home server, `claude mcp list` shows it connected, and the token appears nowhere in the repo folder or git history.
+3. On the owner's desktop: Claude Desktop's `espn-fantasy` entry now runs the bridge (the config backup is kept beside it), and Claude Code has a user-scope HTTP entry. Each keeps the token in its own config outside the repo. An Uptime Kuma monitor on `/health` is set up and green. Verified: a live bridge session listed 9 tools and returned standings from the home server, `claude mcp list` shows it connected, and the token appears nowhere in the repo folder or git history.
 4. Note: the Claude Desktop entry runs the bridge from the local repo checkout, so that checkout must be on a branch that has `bridge.py` (main, once merged).
 
 ## What's next
 
-1. The user adds an Uptime Kuma monitor for `/health` in the Kuma web page (Kuma has no simple API for this), if not done yet.
-2. Phase 1, step 5 wrap-up: test with real questions in Claude Desktop and Claude Code.
-3. Bridge follow-up: reconnect automatically when the server restarts. Today the bridge opens one session at startup, so after a `docker compose up -d --build` on the home server, Claude Desktop must be fully quit and reopened. Retry with backoff and open a fresh session when a call fails because the server's session is gone.
-4. Bridge follow-up: replace the import of `create_mcp_http_client` from `mcp.shared._httpx_utils`. The leading underscore marks it private to the SDK, so it can change without notice. Build the `httpx.AsyncClient` in the bridge instead, with the same timeouts (30 seconds, 300 for reads).
-5. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
-6. After a server change, Claude Desktop must be fully quit and reopened to load it.
+1. Phase 1, step 5 wrap-up: test with real questions in Claude Desktop and Claude Code.
+2. Bridge follow-up: reconnect automatically when the server restarts. Today the bridge opens one session at startup, so after a `docker compose up -d --build` on the home server, Claude Desktop must be fully quit and reopened. Retry with backoff and open a fresh session when a call fails because the server's session is gone.
+3. Bridge follow-up: replace the import of `create_mcp_http_client` from `mcp.shared._httpx_utils`. The leading underscore marks it private to the SDK, so it can change without notice. Build the `httpx.AsyncClient` in the bridge instead, with the same timeouts (30 seconds, 300 for reads).
+4. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
+5. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
 Requirements for every step:
 
