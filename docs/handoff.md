@@ -1,6 +1,6 @@
 # Handoff notes
 
-Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 5 in review: clients pointed at the home server).
+Instructions for the next Claude Code session on this repo. Last updated 2026-12-18 (Phase 1, step 5 merged: clients use the home server).
 
 If you are Claude Code and were asked to read this file: follow it from top to bottom. Start with "Your first steps" and do not write code until the user approves your plan.
 
@@ -77,8 +77,10 @@ If you are Claude Code and were asked to read this file: follow it from top to b
 
 1. The user adds an Uptime Kuma monitor for `/health` in the Kuma web page (Kuma has no simple API for this), if not done yet.
 2. Phase 1, step 5 wrap-up: test with real questions in Claude Desktop and Claude Code.
-3. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
-4. After a server change, Claude Desktop must be fully quit and reopened to load it.
+3. Bridge follow-up: reconnect automatically when the server restarts. Today the bridge opens one session at startup, so after a `docker compose up -d --build` on the home server, Claude Desktop must be fully quit and reopened. Retry with backoff and open a fresh session when a call fails because the server's session is gone.
+4. Bridge follow-up: replace the import of `create_mcp_http_client` from `mcp.shared._httpx_utils`. The leading underscore marks it private to the SDK, so it can change without notice. Build the `httpx.AsyncClient` in the bridge instead, with the same timeouts (30 seconds, 300 for reads).
+5. Then Phase 2: aggregate multiple trusted stats sources (to be chosen with the user), each weighted over time by accuracy.
+6. After a server change, Claude Desktop must be fully quit and reopened to load it.
 
 Requirements for every step:
 
