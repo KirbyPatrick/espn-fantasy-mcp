@@ -124,6 +124,39 @@ curl http://homeserver:8420/health
 
 To update later, run `git pull` and the same `docker compose up -d --build`. The container runs as a non-root user with a read-only filesystem and no Linux capabilities, `.env` is passed in at start and never copied into the image, and Docker marks the container unhealthy if `/health` stops answering. Point an uptime monitor such as Uptime Kuma at `/health`.
 
+## Connect clients to a self-hosted server
+
+Once the server runs on another machine (see Run with Docker), point your clients at it. Keep the token in each client's own config, never in the repo.
+
+### Claude Code
+
+Claude Code speaks streamable HTTP natively. User scope stores the entry in your home folder, not the project:
+
+```
+claude mcp add --transport http --scope user espn-fantasy http://homeserver:8420/mcp --header "Authorization: Bearer YOUR_TOKEN"
+```
+
+### Claude Desktop
+
+Claude Desktop launches local servers over stdio, so this repo includes a small bridge: `--transport bridge` runs a local stdio server that relays every request to the HTTP server with the bearer token attached. It uses only the official MCP SDK and needs no ESPN settings, since the remote server has them. Replace the stdio entry from above with:
+
+```json
+{
+  "mcpServers": {
+    "espn-fantasy": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/espn-fantasy-mcp", "run", "espn-fantasy-mcp", "--transport", "bridge"],
+      "env": {
+        "MCP_SERVER_URL": "http://homeserver:8420/mcp",
+        "MCP_BEARER_TOKEN": "YOUR_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Fully quit and reopen Claude Desktop afterward. If the bridge cannot connect, Claude Desktop's MCP log says why: 401 means the token is wrong, and 421 means the hostname is missing from the server's `MCP_ALLOWED_HOSTS`.
+
 ## Development
 
 ```
